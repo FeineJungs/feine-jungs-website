@@ -42,7 +42,7 @@ swap(/<div id="root">[\s\S]*<\/div><\/div>\n<\/body>/, `<div id="root"><div styl
 <h1>wagyu × champagne – Wagyu trifft Perlage.</h1>
 <p>Fünf Wagyu-Gänge aus 100 % Fullblood Wagyu, fünf prickelnde Begleiter. Fleischsommelier Luz meets feine jungs im InfoTurm Stuttgart.</p>
 <ul>
-<li><strong>Donnerstag, 17.12.2026</strong> – mit Champagner: 390 € pro Person</li>
+<li><strong>Donnerstag, 17.12.2026</strong> – mit Champagner: ausverkauft</li>
 <li><strong>Freitag, 18.12.2026</strong> – mit einer Kuration aus Champagner und Schaumweinen: 350 € pro Person</li>
 </ul>
 <p>Preise inkl. MwSt. Plätze direkt online buchen und sicher bezahlen – die Bestätigung kommt per E-Mail. Auch als Geschenk buchbar.</p>
