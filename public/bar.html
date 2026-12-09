@@ -97,7 +97,7 @@ body,.fj-page{color:var(--ink);background:#fff}
 <script src="/consent.js?v=2" defer></script><script src="/wagyu-checkout.js?v=wagyu-v3-6" defer></script>
 <script>
 (async()=>{
-const get=(p,n)=>Promise.all(Array.from({length:n},(_,i)=>fetch(`/${p}/${String(i).padStart(2,'0')}.txt${p==='j'?'?v=local-31':''}`).then(r=>{if(!r.ok)throw new Error(p+i);return r.arrayBuffer()})));
+const get=(p,n)=>Promise.all(Array.from({length:n},(_,i)=>fetch(`/${p}/${String(i).padStart(2,'0')}.txt${p==='j'?'?v=local-32':''}`).then(r=>{if(!r.ok)throw new Error(p+i);return r.arrayBuffer()})));
 const [cssBufs,jsBufs]=await Promise.all([get('c',5),get('j',4)]);
 const st=document.createElement('style');st.textContent=new TextDecoder().decode(await new Blob(cssBufs).arrayBuffer());
 const light=document.getElementById('fj-light-theme');
@@ -108,6 +108,8 @@ paint();setTimeout(paint,1500);
 window.__fjReady&&window.__fjReady();
 })().catch(e=>{console.error('load failed',e);window.__fjReady&&window.__fjReady();document.body.insertAdjacentHTML('beforeend','<p style="font:16px sans-serif;padding:2rem">Seite konnte nicht geladen werden. Bitte neu laden.</p>')});
 </script>
+<script>/* Weihnachtsfeier 2026: ab 24.12.2026 automatisch ausgeblendet */if(Date.now()>=Date.parse("2026-12-24T00:00:00+01:00"))document.documentElement.classList.add("fj-xmas-off")</script>
+<style>.fj-xmas-off [data-xmas]{display:none!important}@media (min-width:641px){.config-packages.cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}}</style>
 </head>
 <body>
 <div id="fj-intro" aria-hidden="true"></div>
@@ -131,7 +133,7 @@ window.__fjReady=end;setTimeout(end,4000);
 <li><strong>Saturdays</strong> – Champagner und Austern am Samstag: 490 € Grundpauschale + 55 € pro Person</li>
 <li><strong>Wagyu × Champagner Tasting</strong> – InfoTurm Stuttgart, Do 17.12.2026 mit Champagner – ausverkauft; online buchbar: Fr 18.12.2026 mit Champagner &amp; Schaumwein 350 € pro Person</li>
 <li><strong>Gutscheine</strong> – Wertgutscheine ab 25 €, drei Jahre gültig (online kaufbar)</li>
-<li><strong><a href="/weihnachtsfeier" style="color:#606b55">Weihnachtsfeier</a></strong> und <strong><a href="/gluehwein" style="color:#606b55">Glühwein After Work</a></strong> (290 € Grundpreis + 12 € pro Person)</li>
+<li><span data-xmas><strong><a href="/weihnachtsfeier" style="color:#606b55">Weihnachtsfeier</a></strong> und </span><strong><a href="/gluehwein" style="color:#606b55">Glühwein After Work</a></strong> (290 € Grundpreis + 12 € pro Person)</li>
 </ul>
 <p>Eventservice buchen: Paket konfigurieren, Richtpreis sehen, unverbindlich anfragen – das Angebot kommt innerhalb von 24 Stunden. Tickets und Gutscheine werden direkt im Warenkorb gekauft und sicher per Karte, Klarna oder Überweisung über Mollie bezahlt.</p>
 <h2>Kontakt</h2>
