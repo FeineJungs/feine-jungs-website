@@ -16,7 +16,7 @@ else if(bar.indexOf(h)>-1)l.replace('/bar'+l.search+l.hash)}catch(e){}})();
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>feine jungs – Mobile Bar, Eventagentur und wagyu × champagne | Region Stuttgart</title>
 <meta name="description" content="Ein Haus, drei Marken aus der Region Stuttgart: feine jungs, die mobile Bar für euer Event. People Places Studio, die Eventagentur. wagyu × champagne, die Eventreihe im InfoTurm Stuttgart." />
-<meta name="theme-color" content="#ffffff" />
+<meta name="theme-color" content="#121212" />
 <link rel="canonical" href="https://feinejungs.de/" />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="feine jungs" />
@@ -35,16 +35,22 @@ body{background:#fff;color:#121212;font-family:Arial,Helvetica,sans-serif;-webki
 .page{min-height:100vh;min-height:100svh;display:flex;flex-direction:column}
 .skip{position:absolute;left:-9999px;top:0;z-index:10;padding:12px 18px;background:#121212;color:#fff;font-weight:700}
 .skip:focus{left:8px;top:8px}
-.intro{padding:30px 24px 28px;text-align:center}
-.intro h1{margin:0;font-size:clamp(34px,3.8vw,56px);line-height:1.05;font-weight:700;letter-spacing:-.045em}
+.intro{padding:13px 20px 12px;background:#121212;color:#fff;text-align:center}
+.intro h1{margin:0;font-size:15px;line-height:1.4;font-weight:700}
 .tiles{flex:1;display:flex}
-.tile{flex:1 1 0;min-width:0;container-type:inline-size;min-height:560px;padding:40px;display:flex;flex-direction:column;color:inherit;text-decoration:none;transition:flex-grow .6s cubic-bezier(.16,1,.3,1)}
-.tile:focus-visible{outline:3px solid #121212;outline-offset:-6px}
+.tile{flex:1 1 0;min-width:0;container-type:inline-size;min-height:560px;padding:40px;display:flex;flex-direction:column;overflow:hidden;color:inherit;text-decoration:none;transition:flex-grow .6s cubic-bezier(.16,1,.3,1)}
+.tile:focus-visible{outline:3px solid #fff;outline-offset:-6px}
+.t-pps:focus-visible{outline-color:#121212}
 .tile-kind{display:flex;align-items:center;gap:9px;font-size:14px;line-height:1.4;font-weight:700}
 .tile-kind i{flex:none;width:9px;height:9px}
 .tile-claim{margin:0}
+/* Linie unter der Aussage, je Marke in ihrer Akzentfarbe */
+.tile-claim::after{content:"";display:block;height:3px;margin-top:16px;transform-origin:left center}
+.t-fj .tile-claim::after{background:#f45d00}
+.t-pps .tile-claim::after{background:#121212}
+.t-wx .tile-claim::after{background:#F04142}
 .more{overflow:hidden;max-height:0;opacity:0;transition:max-height .6s cubic-bezier(.16,1,.3,1),opacity .4s ease}
-.more ul{margin:20px 0 0;padding:14px 0 0;list-style:none;font-size:15px;line-height:1.5}
+.more ul{margin:16px 0 0;padding:0;list-style:none;font-size:15px;line-height:1.5}
 .more li{display:flex;align-items:baseline;gap:10px}
 .more li+li{margin-top:6px}
 .more li i{flex:none;width:6px;height:6px;transform:translateY(-2px)}
@@ -56,7 +62,6 @@ body{background:#fff;color:#121212;font-family:Arial,Helvetica,sans-serif;-webki
 .t-fj .tile-kind i{background:#f45d00}
 .t-fj .logo{display:block;height:clamp(58px,5.4vw,82px);width:auto;max-width:100%;align-self:flex-start;margin-top:26px;filter:brightness(0) invert(1)}
 .t-fj .tile-claim{margin-top:auto;padding-top:36px;font-family:"Instrument Sans",Arial,sans-serif;font-size:30px;line-height:1.15;font-weight:500;letter-spacing:-.03em}
-.t-fj .more ul{border-top:1px solid rgba(255,255,255,.4)}
 .t-fj .more li i{background:#f45d00}
 .t-fj .go{background:#f45d00;color:#fff;font-weight:600}
 
@@ -64,21 +69,54 @@ body{background:#fff;color:#121212;font-family:Arial,Helvetica,sans-serif;-webki
 .t-pps{background:#F6D906;color:#121212}
 .t-pps .tile-kind i{background:#8B3DFF}
 .t-pps .mark{margin-top:26px;font-size:clamp(40px,21cqw,76px);line-height:.92;font-weight:700;letter-spacing:-.05em}
-.t-pps .mark span{display:block}
+.t-pps .mark span{display:block;position:relative;width:max-content;max-width:100%}
+.t-pps .mark span::after{content:"";position:absolute;left:-.04em;right:-.04em;top:.04em;bottom:-.02em;background:#8B3DFF;transform:scaleX(0)}
+.t-pps .mark span:first-child::after{background:#121212}
 .t-pps .mark span:first-child{color:#8B3DFF}
 .t-pps .tile-claim{margin-top:auto;padding-top:36px;font-size:28px;line-height:1.1;font-weight:700;letter-spacing:-.02em}
-.t-pps .more ul{border-top:1px solid #121212}
 .t-pps .more li i{background:#8B3DFF}
 .t-pps .go{background:#8B3DFF;color:#fff}
 
 /* wagyu × champagne */
 .t-wx{background:#341031;color:#fff;font-family:Manrope,Arial,sans-serif}
 .t-wx .tile-kind i{background:#F04142}
-.t-wx .logo{display:block;width:min(60%,220px);height:auto;align-self:center;margin:auto 0;padding:24px 0}
+.t-wx .logo{display:block;width:min(60%,220px);height:auto;align-self:center;margin:auto 0;padding:24px 0;overflow:visible}
+.t-wx .gh{display:none;opacity:.22}
 .t-wx .tile-claim{font-family:Wagyu,Georgia,serif;font-size:32px;line-height:1.05;font-weight:500;letter-spacing:-.035em}
-.t-wx .more ul{border-top:1px solid rgba(255,255,255,.43)}
 .t-wx .more li i{background:#F04142}
 .t-wx .go{background:#F04142;color:#290B18}
+
+/* Bewegung je Marke: läuft beim Laden einmal nacheinander ab, danach wenn die Maus auf die Kachel kommt (Handy: wenn die Kachel ins Bild scrollt).
+   html.fj-anim setzt das Script im Kopf nur, wenn Bewegung erwünscht ist; ohne die Klasse steht alles sofort fertig da.
+   .played = Kachel hat ihre Bewegung mindestens einmal gezeigt, .sig = Bewegung läuft bzw. ist gelaufen. */
+html.fj-anim .tile:not(.played) .tile-claim::after{transform:scaleX(0)}
+.tile.sig .tile-claim::after{animation:fj-line .8s .45s cubic-bezier(.16,1,.3,1) both}
+@keyframes fj-line{from{transform:scaleX(0)}to{transform:none}}
+html.fj-anim .more li{opacity:0;transform:translateY(8px);transition:opacity .35s ease,transform .5s cubic-bezier(.16,1,.3,1)}
+html.fj-anim .more li:nth-child(1){transition-delay:.18s}
+html.fj-anim .more li:nth-child(2),html.fj-anim .t-wx .more li:nth-child(4){transition-delay:.26s}
+html.fj-anim .more li:nth-child(3),html.fj-anim .t-wx .more li:nth-child(5){transition-delay:.34s}
+html.fj-anim .t-fj .more li:nth-child(4){transition-delay:.42s}
+@media (min-width:901px){html.fj-anim .tile.on .more li{opacity:1;transform:none}}
+@media (max-width:900px){html.fj-anim .tile.seen .more li{opacity:1;transform:none}}
+/* feine jungs: die Bar fährt vor */
+html.fj-anim .t-fj:not(.played) .logo{transform:translateX(-140%)}
+.t-fj.sig .logo{animation:fj-drive 1s cubic-bezier(.2,.9,.25,1.12) both}
+@keyframes fj-drive{from{transform:translateX(-140%)}to{transform:none}}
+/* People Places Studio: Balken decken die drei Wörter auf */
+html.fj-anim .t-pps:not(.played) .mark span{color:transparent}
+.t-pps.sig .mark span{animation:fj-ink .8s both}
+.t-pps.sig .mark span::after{animation:fj-blk .8s cubic-bezier(.7,0,.2,1) both}
+.t-pps.sig .mark span:nth-child(2),.t-pps.sig .mark span:nth-child(2)::after{animation-delay:.13s}
+.t-pps.sig .mark span:nth-child(3),.t-pps.sig .mark span:nth-child(3)::after{animation-delay:.26s}
+@keyframes fj-ink{0%,49.9%{color:transparent}50%,100%{}}
+@keyframes fj-blk{0%{transform:scaleX(0);transform-origin:left center}50%{transform:scaleX(1);transform-origin:left center}50.1%{transform:scaleX(1);transform-origin:right center}100%{transform:scaleX(0);transform-origin:right center}}
+/* wagyu × champagne: die Gläser füllen sich von unten (Einschenken). Die blassen Kopien (.gh) legt das Script an. */
+html.fj-anim .t-wx .gh{display:inline}
+html.fj-anim .t-wx:not(.played) .lv{transform:translateY(1274px)}
+.t-wx.sig .lv-l{animation:fj-fill 1s cubic-bezier(.5,0,.2,1) both}
+.t-wx.sig .lv-r{animation:fj-fill 1s .38s cubic-bezier(.5,0,.2,1) both}
+@keyframes fj-fill{from{transform:translateY(1274px)}to{transform:none}}
 
 .foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 32px;padding:14px 40px;font-size:13px;line-height:1.5;color:#3A3A3A}
 .foot div{display:flex;flex-wrap:wrap;gap:2px 24px}
@@ -87,13 +125,11 @@ body{background:#fff;color:#121212;font-family:Arial,Helvetica,sans-serif;-webki
 
 /* Breite Bildschirme mit Maus: die gewählte Kachel wird breiter und klappt auf */
 @media (min-width:901px){
-.tile.on{flex-grow:5}
+.tile.on{flex-grow:3}
 .tile.on .more{max-height:200px;opacity:1}
 }
 /* Schmale Bildschirme: Kacheln untereinander, Infos immer sichtbar */
 @media (max-width:900px){
-.intro{padding:22px 20px 20px;text-align:center}
-.intro h1{font-size:min(34px,8.6vw)}
 .page{display:block;min-height:0}
 .tiles{display:block}
 .tile{min-height:0;padding:28px 20px 30px}
@@ -108,9 +144,10 @@ body{background:#fff;color:#121212;font-family:Arial,Helvetica,sans-serif;-webki
 /* KI-Hinweis bleibt auf dem Handy einzeilig: Schriftgröße folgt der Bildschirmbreite */
 .foot small{font-size:min(12px,calc((100vw - 40px) / 36.5))}
 }
-@media (prefers-reduced-motion:reduce){.tile,.more{transition:none}}
+@media (prefers-reduced-motion:reduce){.tile,.more{transition:none}.tile.sig *,.tile.sig *::after{animation:none!important}}
 </style>
 <script>/* wagyu × champagne: nach dem Abend am 18.12.2026 kein Ticketverkauf mehr, sondern exklusiver Abend auf Anfrage. Neuer Termin: Datum hier, im Bundle (fjWo) und in index.html anpassen. */if((function(){var d;try{d=new Intl.DateTimeFormat("sv-SE",{timeZone:"Europe/Berlin"}).format(new Date())}catch(e){var n=new Date();d=n.getFullYear()+"-"+("0"+(n.getMonth()+1)).slice(-2)+"-"+("0"+n.getDate()).slice(-2)}return d>"2026-12-18"})())document.documentElement.classList.add("fj-wx-off")</script>
+<script>/* Bewegung auf der Startseite nur, wenn das Gerät nicht „weniger Bewegung“ verlangt. */try{if(!(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)&&"IntersectionObserver" in window)document.documentElement.classList.add("fj-anim")}catch(e){}</script>
 <style>html:not(.fj-wx-off) [data-wx-off]{display:none!important}html.fj-wx-off [data-wx-on]{display:none!important}</style>
 </head>
 <body>
@@ -150,7 +187,7 @@ body{background:#fff;color:#121212;font-family:Arial,Helvetica,sans-serif;-webki
 
 <a class="tile t-wx" href="/wagyu">
 <span class="tile-kind"><i aria-hidden="true"></i>Eventreihe</span>
-<img class="logo" src="/wagyu/bildmarke.svg" alt="wagyu × champagne" width="220" height="212" />
+<svg class="logo" viewBox="300 208 1319 1274" width="220" height="212" role="img" aria-label="wagyu × champagne" xmlns="http://www.w3.org/2000/svg"><clipPath id="wx-fl"><rect class="lv lv-l" x="250" y="158" width="1419" height="1374"/></clipPath><clipPath id="wx-fr"><rect class="lv lv-r" x="250" y="158" width="1419" height="1374"/></clipPath><path class="gl" clip-path="url(#wx-fl)" fill="#F04142" d="M 408.50,217.50 Q 402.00,218.00 396.50,221.00 Q 391.00,224.00 382.00,231.50 Q 373.00,239.00 362.00,251.50 Q 351.00,264.00 341.50,278.50 Q 332.00,293.00 328.00,301.00 Q 324.00,309.00 319.50,321.50 Q 315.00,334.00 311.50,353.50 Q 308.00,373.00 308.00,386.00 Q 308.00,399.00 311.00,417.00 Q 314.00,435.00 319.50,450.50 Q 325.00,466.00 333.50,481.50 Q 342.00,497.00 350.00,507.50 Q 358.00,518.00 375.00,534.00 Q 392.00,550.00 415.00,566.00 Q 438.00,582.00 452.00,593.00 Q 466.00,604.00 476.50,614.00 Q 487.00,624.00 499.00,638.50 Q 511.00,653.00 518.00,664.00 Q 525.00,675.00 532.50,690.50 Q 540.00,706.00 546.00,723.00 Q 552.00,740.00 560.00,770.00 Q 568.00,800.00 576.50,826.00 Q 585.00,852.00 592.00,868.50 Q 599.00,885.00 608.00,901.50 Q 617.00,918.00 627.50,933.00 Q 638.00,948.00 655.00,966.00 Q 672.00,984.00 686.50,996.00 Q 701.00,1008.00 738.00,1034.00 Q 775.00,1060.00 781.50,1065.50 Q 788.00,1071.00 798.00,1081.50 Q 808.00,1092.00 813.50,1100.00 Q 819.00,1108.00 823.50,1117.50 Q 828.00,1127.00 831.50,1139.00 Q 835.00,1151.00 836.50,1165.00 Q 838.00,1179.00 836.00,1196.00 Q 834.00,1213.00 831.50,1220.50 Q 829.00,1228.00 825.00,1236.00 Q 821.00,1244.00 816.50,1250.50 Q 812.00,1257.00 804.50,1265.00 Q 797.00,1273.00 785.00,1282.00 Q 773.00,1291.00 754.50,1300.00 Q 736.00,1309.00 712.50,1316.50 Q 689.00,1324.00 670.50,1328.50 Q 652.00,1333.00 598.00,1343.00 Q 544.00,1353.00 526.00,1358.50 Q 508.00,1364.00 499.50,1367.50 Q 491.00,1371.00 483.50,1375.00 Q 476.00,1379.00 469.00,1384.00 Q 462.00,1389.00 453.50,1397.50 Q 445.00,1406.00 440.50,1413.00 Q 436.00,1420.00 434.00,1425.00 Q 432.00,1430.00 432.00,1439.00 Q 432.00,1448.00 436.50,1453.50 Q 441.00,1459.00 445.50,1461.50 Q 450.00,1464.00 460.50,1467.00 Q 471.00,1470.00 490.00,1472.00 Q 509.00,1474.00 677.50,1474.00 Q 846.00,1474.00 869.50,1471.50 Q 893.00,1469.00 907.50,1465.00 Q 922.00,1461.00 927.50,1458.00 Q 933.00,1455.00 937.00,1451.50 Q 941.00,1448.00 943.50,1443.50 Q 946.00,1439.00 946.50,1432.00 Q 947.00,1425.00 945.50,1420.00 Q 944.00,1415.00 940.50,1409.00 Q 937.00,1403.00 927.00,1392.00 Q 917.00,1381.00 913.00,1375.00 Q 909.00,1369.00 907.00,1363.50 Q 905.00,1358.00 904.50,1351.50 Q 904.00,1345.00 906.00,1335.50 Q 908.00,1326.00 916.50,1308.00 Q 925.00,1290.00 931.00,1274.00 Q 937.00,1258.00 944.00,1229.00 Q 951.00,1200.00 954.50,1170.50 Q 958.00,1141.00 958.00,1124.50 Q 958.00,1108.00 957.00,1107.00 Q 956.00,1106.00 956.00,1102.00 Q 956.00,1098.00 953.50,1085.00 Q 951.00,1072.00 948.50,1064.00 Q 946.00,1056.00 940.50,1044.00 Q 935.00,1032.00 924.50,1017.50 Q 914.00,1003.00 899.00,989.00 Q 884.00,975.00 856.00,954.50 Q 828.00,934.00 814.00,922.00 Q 800.00,910.00 786.00,894.50 Q 772.00,879.00 762.00,864.00 Q 752.00,849.00 742.50,828.50 Q 733.00,808.00 726.00,783.00 Q 719.00,758.00 715.50,732.00 Q 712.00,706.00 712.00,682.00 Q 712.00,658.00 715.00,640.00 Q 718.00,622.00 723.50,608.00 Q 729.00,594.00 734.00,586.50 Q 739.00,579.00 746.00,572.00 Q 753.00,565.00 759.00,560.50 Q 765.00,556.00 780.50,547.50 Q 796.00,539.00 816.00,531.00 Q 836.00,523.00 864.50,514.00 Q 893.00,505.00 926.00,496.50 Q 959.00,488.00 931.50,481.50 Q 904.00,475.00 862.50,467.50 Q 821.00,460.00 785.00,455.50 Q 749.00,451.00 702.50,447.00 Q 656.00,443.00 626.00,439.00 Q 596.00,435.00 565.50,428.50 Q 535.00,422.00 513.00,414.50 Q 491.00,407.00 481.00,402.00 Q 471.00,397.00 460.00,389.50 Q 449.00,382.00 440.00,373.00 Q 431.00,364.00 426.50,357.50 Q 422.00,351.00 418.50,344.00 Q 415.00,337.00 411.50,324.00 Q 408.00,311.00 408.00,298.00 Q 408.00,285.00 409.50,275.50 Q 411.00,266.00 415.50,249.00 Q 420.00,232.00 420.00,228.00 Q 420.00,224.00 419.00,221.50 Q 418.00,219.00 416.50,218.00 Q 415.00,217.00 408.50,217.50 Z"/><path class="gl" clip-path="url(#wx-fr)" fill="#FEF5E3" d="M 1521.00,219.50 Q 1516.00,217.00 1510.50,216.50 Q 1505.00,216.00 1503.00,217.50 Q 1501.00,219.00 1500.00,221.50 Q 1499.00,224.00 1499.50,230.00 Q 1500.00,236.00 1505.00,255.00 Q 1510.00,274.00 1511.00,284.50 Q 1512.00,295.00 1511.00,307.00 Q 1510.00,319.00 1506.50,329.50 Q 1503.00,340.00 1495.50,352.00 Q 1488.00,364.00 1480.00,372.00 Q 1472.00,380.00 1464.50,385.50 Q 1457.00,391.00 1444.00,398.00 Q 1431.00,405.00 1412.50,411.50 Q 1394.00,418.00 1372.00,423.00 Q 1350.00,428.00 1316.50,433.00 Q 1283.00,438.00 1222.00,444.00 Q 1161.00,450.00 1130.50,454.00 Q 1100.00,458.00 1059.00,466.00 Q 1018.00,474.00 990.00,481.00 Q 962.00,488.00 991.50,495.50 Q 1021.00,503.00 1051.50,512.50 Q 1082.00,522.00 1102.00,530.00 Q 1122.00,538.00 1139.00,547.50 Q 1156.00,557.00 1168.50,568.50 Q 1181.00,580.00 1186.50,589.00 Q 1192.00,598.00 1195.50,607.00 Q 1199.00,616.00 1201.00,624.00 Q 1203.00,632.00 1205.00,651.00 Q 1207.00,670.00 1205.50,697.50 Q 1204.00,725.00 1198.50,752.00 Q 1193.00,779.00 1184.50,802.50 Q 1176.00,826.00 1167.50,842.00 Q 1159.00,858.00 1149.50,871.50 Q 1140.00,885.00 1123.00,903.00 Q 1106.00,921.00 1096.50,929.00 Q 1087.00,937.00 1060.50,956.00 Q 1034.00,975.00 1018.00,989.50 Q 1002.00,1004.00 994.50,1013.50 Q 987.00,1023.00 982.50,1030.50 Q 978.00,1038.00 973.50,1048.00 Q 969.00,1058.00 966.50,1066.00 Q 964.00,1074.00 961.50,1086.50 Q 959.00,1099.00 958.50,1111.50 Q 958.00,1124.00 959.50,1143.50 Q 961.00,1163.00 964.50,1185.50 Q 968.00,1208.00 972.50,1227.50 Q 977.00,1247.00 981.00,1259.50 Q 985.00,1272.00 995.50,1295.00 Q 1006.00,1318.00 1009.50,1330.00 Q 1013.00,1342.00 1013.00,1348.00 Q 1013.00,1354.00 1010.50,1362.00 Q 1008.00,1370.00 1005.00,1374.50 Q 1002.00,1379.00 992.00,1390.00 Q 982.00,1401.00 977.50,1409.00 Q 973.00,1417.00 972.00,1420.50 Q 971.00,1424.00 971.00,1429.50 Q 971.00,1435.00 973.00,1440.00 Q 975.00,1445.00 979.50,1449.50 Q 984.00,1454.00 990.50,1457.50 Q 997.00,1461.00 1009.00,1464.50 Q 1021.00,1468.00 1029.50,1469.50 Q 1038.00,1471.00 1058.00,1472.50 Q 1078.00,1474.00 1232.50,1474.00 Q 1387.00,1474.00 1405.50,1473.00 Q 1424.00,1472.00 1440.50,1469.00 Q 1457.00,1466.00 1466.50,1461.50 Q 1476.00,1457.00 1479.00,1454.00 Q 1482.00,1451.00 1483.50,1448.00 Q 1485.00,1445.00 1485.50,1440.00 Q 1486.00,1435.00 1485.00,1430.50 Q 1484.00,1426.00 1481.00,1419.50 Q 1478.00,1413.00 1473.00,1406.00 Q 1468.00,1399.00 1458.00,1390.00 Q 1448.00,1381.00 1434.50,1373.50 Q 1421.00,1366.00 1407.00,1361.00 Q 1393.00,1356.00 1383.00,1353.50 Q 1373.00,1351.00 1324.00,1343.00 Q 1275.00,1335.00 1245.00,1328.00 Q 1215.00,1321.00 1195.50,1314.50 Q 1176.00,1308.00 1157.00,1298.00 Q 1138.00,1288.00 1124.50,1276.00 Q 1111.00,1264.00 1105.00,1256.00 Q 1099.00,1248.00 1095.00,1240.50 Q 1091.00,1233.00 1086.50,1218.00 Q 1082.00,1203.00 1081.50,1185.00 Q 1081.00,1167.00 1082.50,1157.50 Q 1084.00,1148.00 1087.50,1137.00 Q 1091.00,1126.00 1095.50,1117.00 Q 1100.00,1108.00 1109.50,1095.50 Q 1119.00,1083.00 1133.00,1070.50 Q 1147.00,1058.00 1174.00,1039.00 Q 1201.00,1020.00 1219.50,1005.50 Q 1238.00,991.00 1253.50,975.50 Q 1269.00,960.00 1281.50,943.50 Q 1294.00,927.00 1306.50,904.00 Q 1319.00,881.00 1325.50,865.00 Q 1332.00,849.00 1339.50,826.00 Q 1347.00,803.00 1356.00,770.50 Q 1365.00,738.00 1371.00,721.50 Q 1377.00,705.00 1385.00,689.00 Q 1393.00,673.00 1401.00,661.00 Q 1409.00,649.00 1416.50,640.00 Q 1424.00,631.00 1439.50,616.00 Q 1455.00,601.00 1490.50,575.00 Q 1526.00,549.00 1543.00,533.00 Q 1560.00,517.00 1569.50,504.50 Q 1579.00,492.00 1587.00,477.00 Q 1595.00,462.00 1599.50,449.50 Q 1604.00,437.00 1607.50,417.50 Q 1611.00,398.00 1611.00,384.50 Q 1611.00,371.00 1607.50,352.00 Q 1604.00,333.00 1600.50,323.00 Q 1597.00,313.00 1592.00,302.50 Q 1587.00,292.00 1577.50,277.50 Q 1568.00,263.00 1553.00,247.00 Q 1538.00,231.00 1532.00,226.50 Q 1526.00,222.00 1521.00,219.50 Z"/></svg>
 <p class="tile-claim">Fünf Wagyu-Gänge, fünf prickelnde Begleiter.</p>
 <span class="more"><ul>
 <li><i aria-hidden="true"></i>Fünf Gänge aus 100 % Fullblood Wagyu, fünf Gläser dazu</li>
@@ -177,20 +214,32 @@ body{background:#fff;color:#121212;font-family:Arial,Helvetica,sans-serif;-webki
 </footer>
 </div>
 <script>
-/* Kacheln: Maus oder Tastatur wählt eine Kachel; ohne Eingabe wandert die Hervorhebung reihum. */
+/* Kacheln: Maus oder Tastatur wählt eine Kachel, sie wird breiter und zeigt die Bewegung ihrer Marke.
+   Beim Laden läuft jede Bewegung einmal nacheinander ab; auf dem Handy, sobald die Kachel ins Bild scrollt. */
 (function(){
-var wrap=document.getElementById('marken'),tiles=[].slice.call(wrap.querySelectorAll('.tile')),active=-1,paused=false;
-var still=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
-function set(i){active=i;tiles.forEach(function(t,k){t.classList.toggle('on',k===i)})}
+var wrap=document.getElementById('marken'),tiles=[].slice.call(wrap.querySelectorAll('.tile'));
+var anim=document.documentElement.classList.contains('fj-anim');
+function wide(){return window.innerWidth>900}
+function set(i){tiles.forEach(function(t,k){t.classList.toggle('on',k===i)})}
+function sig(t){t.classList.add('played');if(!anim)return;t.classList.remove('sig');void t.offsetWidth;t.classList.add('sig')}
+if(anim){
+/* blasse Kopien der beiden Gläser, die beim Einschenken unter der Farbe stehen */
+[].forEach.call(wrap.querySelectorAll('.t-wx .gl'),function(g){var c=g.cloneNode(false);c.setAttribute('class','gh');c.removeAttribute('clip-path');g.parentNode.insertBefore(c,g.parentNode.firstChild)});
+var io=new IntersectionObserver(function(es){es.forEach(function(e){
+var t=e.target;if(!e.isIntersecting||t.classList.contains('seen'))return;
+t.classList.add('seen');io.unobserve(t);
+setTimeout(function(){if(!t.classList.contains('played'))sig(t)},wide()?150+tiles.indexOf(t)*650:0);
+})},{threshold:.3});
+tiles.forEach(function(t){io.observe(t)});
+}
 tiles.forEach(function(t,i){
-t.addEventListener('mouseenter',function(){paused=true;set(i)});
-t.addEventListener('focus',function(){paused=true;set(i)});
+t.addEventListener('mouseenter',function(){set(i);sig(t)});
+t.addEventListener('focus',function(){set(i);sig(t)});
 });
-wrap.addEventListener('mouseleave',function(){paused=false;set(-1)});
-wrap.addEventListener('focusout',function(e){if(!wrap.contains(e.relatedTarget)){paused=false;set(-1)}});
-if(!still)setInterval(function(){if(paused||document.hidden||window.innerWidth<901)return;set((active+1)%tiles.length)},3200);
+wrap.addEventListener('mouseleave',function(){set(-1)});
+wrap.addEventListener('focusout',function(e){if(!wrap.contains(e.relatedTarget))set(-1)});
 /* Zurück-Taste des Browsers: Zustand zurücksetzen */
-window.addEventListener('pageshow',function(){paused=false;set(-1)});
+window.addEventListener('pageshow',function(){set(-1)});
 })();
 </script>
 </body>
