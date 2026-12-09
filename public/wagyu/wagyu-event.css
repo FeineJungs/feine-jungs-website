@@ -181,3 +181,12 @@ html #fj-wg .sp{border-color:var(--wx-line);border-top-color:var(--wx-coral)}
    nur Kopfzeile, Abschnitt „Erlebnisse“ (Wagyu + Gutscheine) und Fußbereich. */
 html.fj-wagyu-page main#inhalt>section:not(#erlebnisse){display:none!important}
 html.fj-wagyu-page #erlebnisse{margin-top:clamp(24px,4vw,56px)!important;padding-top:0!important}
+
+/* Eventseite /wagyu: kurzes Menü. Nur „Gutscheine“, „Alle Marken“ und der Warenkorb bleiben;
+   die übrigen Punkte gehören zur feine-jungs-Seite /bar (das Logo führt weiter dorthin). */
+html.fj-wagyu-page .fj-nav a[href="#konzept"],
+html.fj-wagyu-page .fj-nav a[href="#angebote"],
+html.fj-wagyu-page .fj-nav a[href="#momente"],
+html.fj-wagyu-page .fj-nav a[href="#termine"],
+html.fj-wagyu-page .fj-nav .mobile-nav-cta,
+html.fj-wagyu-page .fj-header .header-action{display:none!important}
