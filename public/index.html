@@ -60,7 +60,9 @@ body{background:#fff;color:#121212;font-family:Arial,Helvetica,sans-serif;-webki
 .t-fj{background:#4A5441;color:#fff;font-family:"DM Sans",Arial,sans-serif}
 .t-fj .tile-kind{font-weight:600}
 .t-fj .tile-kind i{background:#f45d00}
-.t-fj .logo{display:block;height:clamp(58px,5.4vw,82px);width:auto;max-width:100%;align-self:flex-start;margin-top:26px;filter:brightness(0) invert(1)}
+.t-fj .fjw{display:block;position:relative;align-self:flex-start;max-width:100%;margin-top:26px}
+.t-fj .logo{display:block;height:clamp(58px,5.4vw,82px);width:auto;max-width:100%;filter:brightness(0) invert(1)}
+.t-fj .spur{position:absolute;left:-40px;right:0;bottom:-12px;height:3px;background:#f45d00;transform:scaleX(0);pointer-events:none}
 .t-fj .tile-claim{margin-top:auto;padding-top:36px;font-family:"Instrument Sans",Arial,sans-serif;font-size:30px;line-height:1.15;font-weight:500;letter-spacing:-.03em}
 .t-fj .more li i{background:#f45d00}
 .t-fj .go{background:#f45d00;color:#fff;font-weight:600}
@@ -86,7 +88,7 @@ body{background:#fff;color:#121212;font-family:Arial,Helvetica,sans-serif;-webki
 .t-wx .more li i{background:#F04142}
 .t-wx .go{background:#F04142;color:#290B18}
 
-/* Bewegung je Marke: läuft beim Laden einmal nacheinander ab, danach wenn die Maus auf die Kachel kommt (Handy: wenn die Kachel ins Bild scrollt).
+/* Bewegung je Marke: läuft einmal pro Besuch, beim Laden kurz nacheinander (Handy: wenn die Kachel ins Bild scrollt).
    html.fj-anim setzt das Script im Kopf nur, wenn Bewegung erwünscht ist; ohne die Klasse steht alles sofort fertig da.
    .played = Kachel hat ihre Bewegung mindestens einmal gezeigt, .sig = Bewegung läuft bzw. ist gelaufen. */
 html.fj-anim .tile:not(.played) .tile-claim::after{transform:scaleX(0)}
@@ -99,10 +101,22 @@ html.fj-anim .more li:nth-child(3),html.fj-anim .t-wx .more li:nth-child(5){tran
 html.fj-anim .t-fj .more li:nth-child(4){transition-delay:.42s}
 @media (min-width:901px){html.fj-anim .tile.on .more li{opacity:1;transform:none}}
 @media (max-width:900px){html.fj-anim .tile.seen .more li{opacity:1;transform:none}}
-/* feine jungs: die Bar fährt vor */
-html.fj-anim .t-fj:not(.played) .logo{transform:translateX(-140%)}
-.t-fj.sig .logo{animation:fj-drive 1s cubic-bezier(.2,.9,.25,1.12) both}
-@keyframes fj-drive{from{transform:translateX(-140%)}to{transform:none}}
+/* feine jungs: die Bar fährt vor. Das Logo kommt schnell von links, bremst mit einem Nicken; darunter zieht sich
+   eine orange Fahrspur vom Kachelrand bis zum Logo und läuft dann in das Logo hinein. */
+html.fj-anim .t-fj:not(.played) .logo{transform:translateX(-160%)}
+.t-fj.sig .logo{animation:fj-drive 1.25s both}
+@keyframes fj-drive{
+0%{transform:translateX(-160%) skewX(-14deg);animation-timing-function:cubic-bezier(.3,.6,.3,1)}
+52%{transform:translateX(3.5%) skewX(-9deg);animation-timing-function:cubic-bezier(.3,0,.3,1)}
+68%{transform:translateX(-.6%) skewX(6deg);animation-timing-function:cubic-bezier(.3,0,.3,1)}
+84%{transform:translateX(.2%) skewX(-1.5deg)}
+100%{transform:none}}
+.t-fj.sig .spur{animation:fj-spur 1.25s both}
+@keyframes fj-spur{
+0%{transform:scaleX(0);transform-origin:left center;animation-timing-function:cubic-bezier(.3,.6,.3,1)}
+50%{transform:scaleX(1);transform-origin:left center}
+50.1%{transform:scaleX(1);transform-origin:right center;animation-timing-function:cubic-bezier(.6,0,.3,1)}
+100%{transform:scaleX(0);transform-origin:right center}}
 /* People Places Studio: Balken decken die drei Wörter auf */
 html.fj-anim .t-pps:not(.played) .mark span{color:transparent}
 .t-pps.sig .mark span{animation:fj-ink .8s both}
@@ -134,7 +148,9 @@ html.fj-anim .t-wx:not(.played) .lv{transform:translateY(1274px)}
 .tiles{display:block}
 .tile{min-height:0;padding:28px 20px 30px}
 .more{max-height:none;opacity:1}
-.t-fj .logo{height:44px;margin-top:16px}
+.t-fj .fjw{margin-top:16px}
+.t-fj .logo{height:44px}
+.t-fj .spur{bottom:-9px}
 .t-fj .tile-claim{padding-top:22px;font-size:26px}
 .t-pps .mark{margin-top:18px;font-size:44px}
 .t-pps .tile-claim{padding-top:22px;font-size:24px}
@@ -162,7 +178,7 @@ html.fj-anim .t-wx:not(.played) .lv{transform:translateY(1274px)}
 
 <a class="tile t-fj" href="/bar">
 <span class="tile-kind"><i aria-hidden="true"></i>Mobile Bar und Getränke</span>
-<img class="logo" src="/media/csFvtthkGIvZbBJQ.svg" alt="feine jungs" width="285" height="58" />
+<span class="fjw"><img class="logo" src="/media/csFvtthkGIvZbBJQ.svg" alt="feine jungs" width="285" height="58" /><i class="spur" aria-hidden="true"></i></span>
 <p class="tile-claim">Die Bar, die zu euch fährt.</p>
 <span class="more"><ul>
 <li><i aria-hidden="true"></i>Seid Gast auf eurem eigenen Event</li>
@@ -214,8 +230,8 @@ html.fj-anim .t-wx:not(.played) .lv{transform:translateY(1274px)}
 </footer>
 </div>
 <script>
-/* Kacheln: Maus oder Tastatur wählt eine Kachel, sie wird breiter und zeigt die Bewegung ihrer Marke.
-   Beim Laden läuft jede Bewegung einmal nacheinander ab; auf dem Handy, sobald die Kachel ins Bild scrollt. */
+/* Kacheln: Maus oder Tastatur wählt eine Kachel, sie wird breiter und klappt auf.
+   Jede Marke zeigt ihre Bewegung genau einmal pro Besuch: beim Laden kurz nacheinander; auf dem Handy, sobald die Kachel ins Bild scrollt. */
 (function(){
 var wrap=document.getElementById('marken'),tiles=[].slice.call(wrap.querySelectorAll('.tile'));
 var anim=document.documentElement.classList.contains('fj-anim');
@@ -228,13 +244,13 @@ if(anim){
 var io=new IntersectionObserver(function(es){es.forEach(function(e){
 var t=e.target;if(!e.isIntersecting||t.classList.contains('seen'))return;
 t.classList.add('seen');io.unobserve(t);
-setTimeout(function(){if(!t.classList.contains('played'))sig(t)},wide()?150+tiles.indexOf(t)*650:0);
+setTimeout(function(){if(!t.classList.contains('played'))sig(t)},wide()?150+tiles.indexOf(t)*320:0);
 })},{threshold:.3});
 tiles.forEach(function(t){io.observe(t)});
 }
 tiles.forEach(function(t,i){
-t.addEventListener('mouseenter',function(){set(i);sig(t)});
-t.addEventListener('focus',function(){set(i);sig(t)});
+t.addEventListener('mouseenter',function(){set(i);if(!t.classList.contains('played'))sig(t)});
+t.addEventListener('focus',function(){set(i);if(!t.classList.contains('played'))sig(t)});
 });
 wrap.addEventListener('mouseleave',function(){set(-1)});
 wrap.addEventListener('focusout',function(e){if(!wrap.contains(e.relatedTarget))set(-1)});
