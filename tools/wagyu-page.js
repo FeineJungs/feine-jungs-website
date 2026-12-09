@@ -1,11 +1,11 @@
-/* Erzeugt public/wagyu.html (Eventseite feinejungs.de/wagyu) aus public/index.html.
-   Nach JEDER Änderung an public/index.html erneut ausführen:  node tools/wagyu-page.js
-   Die Seite nutzt dasselbe Bundle wie die Startseite (Route "/wagyu"); über die Klasse
+/* Erzeugt public/wagyu.html (Eventseite feinejungs.de/wagyu) aus public/bar.html (feine-jungs-Seite).
+   Nach JEDER Änderung an public/bar.html erneut ausführen:  node tools/wagyu-page.js
+   Die Seite nutzt dasselbe Bundle wie die feine-jungs-Seite (Route "/wagyu"); über die Klasse
    html.fj-wagyu-page blendet wagyu-event.css alle Abschnitte außer „Erlebnisse“ aus.
    Kauf, Warenkorb und Kasse laufen damit unverändert direkt auf der Eventseite. */
 const fs = require('fs'), path = require('path')
 const root = path.join(__dirname, '..', 'public')
-let h = fs.readFileSync(path.join(root, 'index.html'), 'utf8')
+let h = fs.readFileSync(path.join(root, 'bar.html'), 'utf8')
 
 function swap(re, to, label) {
   const n = (h.match(re) || []).length
@@ -21,7 +21,7 @@ const IMG = 'https://feinejungs.de/media/og-wagyu.jpg'
 swap(/<html lang="de">/, '<html lang="de" class="fj-wagyu-page">', 'html')
 swap(/<meta name="description" content="[^"]*" \/>/, `<meta name="description" content="${DESC}" />`, 'description')
 swap(/<meta name="theme-color" content="[^"]*" \/>/, '<meta name="theme-color" content="#341031" />', 'theme-color')
-swap(/<title>[^<]*<\/title>/, `<title>${TITLE}</title>
+swap(/<title>[^<]*<\/title>\n<link rel="canonical" href="[^"]*" \/>/, `<title>${TITLE}</title>
 <link rel="canonical" href="${URL}" />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="feine jungs" />

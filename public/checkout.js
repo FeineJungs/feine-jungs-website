@@ -135,7 +135,7 @@ function submit(e){
  fetch(API+'/public-booking-v3',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}).then(function(r){return r.json().then(function(j){return{ok:r.ok,j:j}})}).then(function(x){
   var j=x.j||{};if(!x.ok||!j.ok)throw new Error(j.error||'fail');
   if(j.payment_url){go.firstChild.textContent='WEITER ZUR ZAHLUNG …';window.location.assign(j.payment_url);return}
-  window.location.assign('/?buchung='+encodeURIComponent(j.order_number)+'&ref='+j.ref);
+  window.location.assign('/bar?buchung='+encodeURIComponent(j.order_number)+'&ref='+j.ref);
  }).catch(function(err){go.disabled=false;go.firstChild.textContent='ZAHLUNGSPFLICHTIG BUCHEN';var m=String(err&&err.message||'');if(m==='gutschein_ungueltig'){voucher=null;render()}showErr(ERR[m]||'Das hat noch nicht geklappt. Bitte nochmal versuchen oder ruft uns an: <a href="tel:+491777753688">0177 775 36 88</a>.')});
 }
 window.fjCheckout={open:open,close:close};

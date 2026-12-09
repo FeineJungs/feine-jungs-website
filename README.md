@@ -16,10 +16,11 @@ Quelle der Website **feinejungs.de** (FEINE JUNGS GmbH). Dieses Repository ist d
 
 | Pfad | Inhalt |
 |---|---|
-| `public/index.html` | Startseite: lädt das kompilierte Preact-Bundle (`j/`) und das CSS (`c/`), enthält kleine CSS-Ergänzungen im `<style>`-Block |
-| `public/j/00–03.txt` | Startseiten-Bundle (minifiziertes JavaScript), in 4 Teile zerlegt; der Lader in `index.html` setzt sie zusammen |
-| `public/c/00–04.txt` | Tailwind-CSS der Startseite, ebenfalls zerlegt |
-| `public/wagyu.html` | Eventseite **feinejungs.de/wagyu** (`/wagyu-x-champagne` leitet dorthin weiter): wird von `tools/wagyu-page.js` aus `index.html` erzeugt, gleiches Bundle (Route `/wagyu`), zeigt nur den Wagyu-Abschnitt; Buchung direkt auf der Seite, Direktlink zum Dialog: `/wagyu?event=2026-12-17` bzw. `…-18` |
+| `public/index.html` | Startseite **feinejungs.de**: Auswahl der drei Marken (feine jungs → `/bar`, People Places Studio → peopleplaces.studio, wagyu × champagne → `/wagyu`). Eigenständige Seite ohne Bundle, ohne Cookies. Ein Skript im Kopf leitet Zahlungsrückkehr (`?bestellung=`, `?buchung=`) und alte Sprungmarken (`#anfrage` …) nach `/bar` weiter |
+| `public/bar.html` | feine-jungs-Seite **feinejungs.de/bar** (bis Dezember 2026 die Startseite): lädt das kompilierte Preact-Bundle (`j/`) und das CSS (`c/`), enthält kleine CSS-Ergänzungen im `<style>`-Block |
+| `public/j/00–03.txt` | Bundle der feine-jungs-Seite (minifiziertes JavaScript, Routen `/`, `/bar`, `/weihnachtsfeier`, `/wagyu`), in 4 Teile zerlegt; der Lader in `bar.html` setzt sie zusammen |
+| `public/c/00–04.txt` | Tailwind-CSS der feine-jungs-Seite, ebenfalls zerlegt |
+| `public/wagyu.html` | Eventseite **feinejungs.de/wagyu** (`/wagyu-x-champagne` leitet dorthin weiter): wird von `tools/wagyu-page.js` aus `bar.html` erzeugt, gleiches Bundle (Route `/wagyu`), zeigt nur den Wagyu-Abschnitt; Buchung direkt auf der Seite, Direktlink zum Dialog: `/wagyu?event=2026-12-17` bzw. `…-18` |
 | `public/*.html` | Unterseiten: `weihnachtsfeier`, `gluehwein` (auch `/afterwork`), `eventagentur`, `einloesen`, `widerruf`, `agb`, `impressum`, `datenschutz` |
 | `public/broschuere.html`, `public/broschuere/` | Broschüre **feinejungs.de/broschuere** (Link im Fußbereich der Startseite): Seiten als Bilder (`seite-1…5.webp`) und `feine-jungs-broschuere.pdf` zum Herunterladen. Quelle ist das Design-Artifact „feine jungs – Broschüre“; bei Änderungen Bilder und PDF neu erzeugen und ersetzen |
 | `public/consent.js`, `consent-base.js` | Cookie-Einwilligung, Fußbereich und Feinschliff der Unterseiten (u. a. Tanz-am-Berg-Bilder, KI-Hinweis) |
@@ -29,16 +30,18 @@ Quelle der Website **feinejungs.de** (FEINE JUNGS GmbH). Dieses Repository ist d
 | `public/fonts/` | Schriften lokal (keine Google-Fonts-Anfragen) |
 | `public/media/` | Bilder und Videos lokal (Logos, Stall, Tanz am Berg, ehemalige Manus-CDN-Dateien) |
 
-Es gibt **keinen TSX-Quellcode** der Startseite in diesem Repository; Änderungen an der Startseite werden direkt im Bundle gemacht.
+Es gibt **keinen TSX-Quellcode** der feine-jungs-Seite in diesem Repository; Änderungen an ihr werden direkt im Bundle gemacht.
 
-## Startseite ändern (Bundle)
+**Rückkehr von der Zahlung:** Das Backend schickt Kundinnen und Kunden nach der Zahlung auf `https://feinejungs.de/?bestellung=…` bzw. `/?buchung=…` (fest in den Edge Functions). Diese Adressen leitet `vercel.json` und zusätzlich das Skript in `index.html` nach `/bar` weiter, wo Dankes-Popup und Kasse laufen. Beides nicht entfernen, solange das Backend auf `/` zurückleitet.
+
+## feine-jungs-Seite ändern (Bundle)
 
 1. `public/j/00–03.txt` der Reihe nach zu einer Datei zusammenfügen.
 2. Gezielt ersetzen (Text oder Element-Aufruf `t("…",{…})`); jede Fundstelle muss **genau einmal** vorkommen.
 3. Wieder in 4 etwa gleich große Teile zerlegen und mit `node --check` die zusammengefügte Datei prüfen.
-4. In `public/index.html` die Version im Lader hochzählen (`?v=local-N`), sonst liefern Browser-Caches den alten Stand.
+4. In `public/bar.html` die Version im Lader hochzählen (`?v=local-N`), sonst liefern Browser-Caches den alten Stand.
 5. **Danach immer `node tools/wagyu-page.js` ausführen**, damit die Eventseite `public/wagyu.html` denselben Stand hat.
-6. Bei geänderten CSS/JS-Dateien unter `public/wagyu/` bzw. `wagyu-checkout.js` ebenso den `?v=`-Parameter in `index.html` erhöhen.
+6. Bei geänderten CSS/JS-Dateien unter `public/wagyu/` bzw. `wagyu-checkout.js` ebenso den `?v=`-Parameter in `bar.html` erhöhen.
 
 ## Kasse und Backend
 
@@ -54,7 +57,7 @@ Es gibt **keinen TSX-Quellcode** der Startseite in diesem Repository; Änderunge
 
 ## Prüfen nach dem Merge
 
-- Startseite und alle Unterseiten laden (HTTP 200), keine JavaScript-Fehler in der Konsole.
+- Startseite, `/bar` und alle Unterseiten laden (HTTP 200), keine JavaScript-Fehler in der Konsole.
 - Wagyu-Dialog öffnet, Platzzähler zeigt Werte für 17.12. und 18.12., Warenkorb und Kassenformular erscheinen.
 - Kein Testkauf auf feinejungs.de ohne ausdrückliche Freigabe.
 

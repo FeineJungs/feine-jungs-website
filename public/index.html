@@ -2,157 +2,192 @@
 <html lang="de">
 <head>
 <meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1" />
-<meta name="description" content="feine jungs — Mobiler Eventservice aus dem Großraum Stuttgart. Bier, Champagner, Austern, Spätzle und Maultaschen – Bar und Küche, die zu euch fahren. Für Firmenfeiern, Hochzeiten und gute Momente." />
+<script>
+/* Rückkehr von der Zahlung (?bestellung=…, ?buchung=…) und alte Sprungmarken der bisherigen Startseite
+   gehören zur feine-jungs-Seite unter /bar. Vor allem anderen weiterleiten. */
+(function(){try{var l=location,q=new URLSearchParams(l.search),h=l.hash.slice(1),
+ids=['anfrage','angebote','konzept','momente','termine','erlebnisse','eventagentur','wagyu','barabend','corporate','jga','sektempfang','tasting','saturdays','top','inhalt','cookie-einstellungen'];
+if(q.has('bestellung')||q.has('buchung')||q.has('ref')||ids.indexOf(h)>-1)l.replace('/bar'+l.search+l.hash)}catch(e){}})();
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>feine jungs – Mobile Bar, Eventagentur und wagyu × champagne | Region Stuttgart</title>
+<meta name="description" content="Ein Haus, drei Marken aus der Region Stuttgart: feine jungs, die mobile Bar für euer Event. People Places Studio, die Eventagentur. wagyu × champagne, die Eventreihe im InfoTurm Stuttgart." />
 <meta name="theme-color" content="#ffffff" />
-<title>feine jungs — Die Bar, die zu euch fährt</title>
+<link rel="canonical" href="https://feinejungs.de/" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="feine jungs" />
+<meta property="og:locale" content="de_DE" />
+<meta property="og:url" content="https://feinejungs.de/" />
+<meta property="og:title" content="feine jungs – Ein Haus. Drei Marken." />
+<meta property="og:description" content="Mobile Bar, Eventagentur und Eventreihe aus der Region Stuttgart." />
 <link href="/fonts/fonts.css" rel="stylesheet" />
 <link rel="preload" as="image" href="/media/iIHGNmWLvpGKKFQg.webp" />
 <style>
-/* ===== Intro: Weiss -> Logo in Oliv -> Foto blendet auf -> schiebt sich weg ===== */
-#fj-intro{position:fixed;inset:0;z-index:999;overflow:hidden;background:#e6e8e3;transition:transform .4s cubic-bezier(.16,1,.3,1)}
-#fj-intro.out{transform:translateY(-101%)}
-#fj-intro.fade{transition:opacity .4s ease}#fj-intro.fade.out{transform:none;opacity:0}
-body.fj-intro-on{overflow:hidden}
-#fj-intro .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 62%;transform:scale(1.06);transition:transform 1.5s cubic-bezier(.16,1,.3,1)}
-#fj-intro .veil{position:absolute;inset:0;background:#fff;transition:opacity .5s ease}
-#fj-intro .shade{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(255,255,255,.62) 0%,rgba(255,255,255,.18) 38%,rgba(255,255,255,0) 60%)}
-#fj-intro .logo{position:absolute;left:50%;top:22%;transform:translate(-50%,-50%) scale(.94);width:clamp(240px,46vw,620px);height:auto;display:block;opacity:0;filter:brightness(0) saturate(100%) invert(41%) sepia(7%) saturate(957%) hue-rotate(46deg) brightness(96%) contrast(94%);transition:opacity .4s ease,transform .5s cubic-bezier(.16,1,.3,1)}
-#fj-intro.s1 .logo{opacity:1;transform:translate(-50%,-50%) scale(1)}
-#fj-intro.s2 .veil{opacity:0}
-#fj-intro.s2 .bg{transform:scale(1)}
-@media (prefers-reduced-motion:reduce){#fj-intro *{transition:none!important}}
-</style>
-<style id="fj-light-theme">
-/* ===== Helles Farbschema: weisser Grund, Oliv + Orange als Akzent ===== */
-:root{--green:#606b55;--forest:#32483a;--ink:#20231f;--muted-text:#5f6259;--rule:#e3e5df;--background:#ffffff;--foreground:#20231f;--card:#fff;--card-foreground:#20231f;--popover:#fff;--popover-foreground:#20231f;--primary:#606b55;--primary-foreground:#fff;--secondary:#f3f4f1;--secondary-foreground:#20231f;--muted:#f3f4f1;--muted-foreground:#5f6259;--accent:#becbb8;--accent-foreground:#26382c;--border:#e3e5df;--input:#d6dad1}
-body,.fj-page{color:var(--ink);background:#fff}
-.fj-header{background:#fffffff5;color:var(--ink);border-bottom:1px solid var(--rule)}
-.fj-nav a,.header-action,.mobile-menu,.cart-button{color:var(--ink)}
-.fj-nav a:hover,.header-action:hover{color:var(--green);opacity:1}
-.header-action{border-color:var(--ink)}
-.hero-eyebrow,.hero h1,.hero h1>span{color:var(--ink)}
-.hero-intro-label{color:var(--green)}
-.hero-intro p{color:var(--muted-text)}
-.hero-primary-link,.inline-link,.hero-metrics strong{color:var(--ink)}
-.hero-metrics span{color:var(--muted-text)}
-.hero-photo{background:#e6e8e3}
-.concept-head h2 span,.section-top h2 span,.config-head h2 span{color:var(--green)}
-.concept-head p,.section-top p{color:var(--muted-text)}
-.editorial-label{color:var(--ink)}
-.offer-title-row>span{color:var(--green)}
-.offer-content button{color:var(--green);border-color:var(--green)}
-.offer-photo>span{color:#fff;background:var(--green)}
-.references span:first-child,.dates-list time{color:var(--ink)}
-.moments-grid figure{background:#e6e8e3}
-.film-section,.special-event-grid,.configurator{color:#fff}
-.configurator{--rule:#ffffff47}
-.special-event-head>span:last-child{color:var(--muted-text)}
-.fj-button{background:var(--green);color:#fff}
-.fj-button:hover{background:var(--orange);color:#fff}
-.configurator .fj-button,.special-event-grid .fj-button{background:#fff;color:var(--forest)}
-.configurator .fj-button:hover,.special-event-grid .fj-button:hover{background:var(--orange);color:#fff}
-.christmas-feature>button,.dates-special-row>button{background:var(--green);color:#fff}
-.christmas-feature>button:hover,.dates-special-row>button:hover{background:var(--orange);color:#fff}
-.special-dates button{color:var(--green);border-color:var(--green)}
-.special-dates button:hover,.special-dates button.selected{color:#fff;background:var(--green);border-color:var(--green)}
-.special-dates>small{color:var(--muted-text)}
-.gift-feature{background:#f3f4f1}
-.direct-contact>span,.direct-contact a{color:#fff}
-.fj-footer{color:#fff;background:var(--green)}
-/* ===== Ruhiger: Laufweite, Fotos in Farbe, klarer Haupt-Button ===== */
-.hero h1{letter-spacing:-.035em!important}
-.concept-head h2,.section-top h2,.film-text h2,.config-head h2,.special-event-copy h2,.christmas-feature h2,.footer-main p{letter-spacing:-.035em!important}
-.offer-title-row h3,.fleet-block h3,.price-card h3,.dates-list strong{letter-spacing:-.025em!important}
-.fj-page main img,.fj-page main video{filter:none!important}
-.hero-photo img{object-position:75% 55%}
-.hero-photo-caption{display:none}
-.hero-links .hero-primary-link{display:inline-flex;align-items:center;gap:14px;min-height:52px;padding:0 24px;background:var(--green);color:#fff!important;border:0;text-decoration:none}
-.hero-links .hero-primary-link:hover{background:var(--orange)}
-@media (max-width:820px){
-.header-row>.mobile-menu,.header-row>.cart-button{border:0!important}
-.hero-intro-label,.hero-links .inline-link:not(.hero-primary-link){display:none!important}
-.hero-intro p{font-size:16px!important;line-height:1.6!important;margin-bottom:22px!important}
-.hero-grid{gap:20px!important;padding-bottom:32px!important}
-.hero-photo{height:300px!important}
-.configurator{margin-top:56px}
+@font-face{font-family:"Wagyu";src:url("/wagyu/fonts/Wagyu-Fuenf-Klar-Medium.ttf") format("truetype");font-weight:500;font-style:normal;font-display:swap}
+@font-face{font-family:"Manrope";src:url("/wagyu/fonts/Manrope-Regular.ttf") format("truetype");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Manrope";src:url("/wagyu/fonts/Manrope-Bold.ttf") format("truetype");font-weight:700;font-style:normal;font-display:swap}
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0}
+body{background:#fff;color:#121212;font-family:Arial,Helvetica,sans-serif;-webkit-font-smoothing:antialiased}
+.page{min-height:100vh;min-height:100svh;display:flex;flex-direction:column}
+.skip{position:absolute;left:-9999px;top:0;z-index:10;padding:12px 18px;background:#121212;color:#fff;font-weight:700}
+.skip:focus{left:8px;top:8px}
+.intro{padding:26px 24px 24px;text-align:center}
+.intro h1{margin:0;font-size:clamp(34px,3.8vw,56px);line-height:1.05;font-weight:700;letter-spacing:-.045em}
+.intro p{margin:10px 0 0;font-size:17px;line-height:1.5}
+.tiles{flex:1;display:flex}
+.tile{flex:1 1 0;min-width:0;min-height:560px;padding:40px;display:flex;flex-direction:column;color:inherit;text-decoration:none;transition:flex-grow .6s cubic-bezier(.16,1,.3,1)}
+.tile:focus-visible{outline:3px solid #121212;outline-offset:-6px}
+.tile-kind{display:flex;align-items:center;gap:9px;font-size:14px;line-height:1.4;font-weight:700}
+.tile-kind i{flex:none;width:9px;height:9px}
+.tile-claim{margin:0}
+.more{overflow:hidden;max-height:0;opacity:0;transition:max-height .6s cubic-bezier(.16,1,.3,1),opacity .4s ease}
+.more ul{margin:20px 0 0;padding:14px 0 0;list-style:none;font-size:15px;line-height:1.5}
+.more li{display:flex;align-items:baseline;gap:10px}
+.more li+li{margin-top:6px}
+.more li i{flex:none;width:6px;height:6px;transform:translateY(-2px)}
+.go{align-self:flex-start;max-width:100%;margin-top:24px;display:inline-flex;align-items:center;min-height:54px;padding:8px 24px;font-size:16px;line-height:1.25;font-weight:700}
+
+/* feine jungs */
+.t-fj{background:#4A5441;color:#fff;font-family:"DM Sans",Arial,sans-serif}
+.t-fj .tile-kind{font-weight:600}
+.t-fj .tile-kind i{background:#f45d00}
+.t-fj .logo{display:block;height:58px;width:auto;max-width:100%;align-self:flex-start;margin-top:22px;filter:brightness(0) invert(1)}
+.t-fj .tile-claim{margin-top:26px;font-family:"Instrument Sans",Arial,sans-serif;font-size:30px;line-height:1.15;font-weight:500;letter-spacing:-.03em}
+.t-fj .photo{position:relative;flex:1;min-height:150px;margin-top:28px;overflow:hidden;background:#606b55}
+.t-fj .photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 62%;transition:transform 1.4s cubic-bezier(.16,1,.3,1)}
+.t-fj .more ul{border-top:1px solid rgba(255,255,255,.4)}
+.t-fj .more li i{background:#f45d00}
+.t-fj .go{background:#f45d00;color:#fff;font-weight:600}
+
+/* People Places Studio */
+.t-pps{background:#F6D906;color:#121212}
+.t-pps .tile-kind i{background:#8B3DFF}
+.t-pps .mark{margin-top:26px;font-size:clamp(48px,5.2vw,76px);line-height:.92;font-weight:700;letter-spacing:-.05em}
+.t-pps .mark span{display:block}
+.t-pps .mark span:first-child{color:#8B3DFF}
+.t-pps .tile-claim{margin-top:auto;padding-top:36px;font-size:28px;line-height:1.1;font-weight:700;letter-spacing:-.02em}
+.t-pps .more ul{border-top:1px solid #121212}
+.t-pps .more li i{width:7px;height:7px;background:#8B3DFF;transform:translateY(-1px)}
+.t-pps .go{background:#8B3DFF;color:#fff}
+
+/* wagyu × champagne */
+.t-wx{background:#341031;color:#fff;font-family:Manrope,Arial,sans-serif}
+.t-wx .tile-kind i{width:8px;height:8px;background:#F04142;transform:rotate(45deg)}
+.t-wx .logo{display:block;width:min(60%,220px);height:auto;align-self:center;margin:auto 0;padding:24px 0}
+.t-wx .tile-claim{font-family:Wagyu,Georgia,serif;font-size:32px;line-height:1.05;font-weight:500;letter-spacing:-.035em}
+.t-wx .more ul{border-top:1px solid rgba(255,255,255,.43)}
+.t-wx .more li i{background:#F04142;transform:translateY(-2px) rotate(45deg)}
+.t-wx .go{background:#F04142;color:#290B18}
+
+.foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 32px;padding:14px 40px;font-size:13px;line-height:1.5;color:#3A3A3A}
+.foot div{display:flex;flex-wrap:wrap;gap:2px 24px}
+.foot a{color:inherit;padding:4px 0}
+.foot small{flex-basis:100%;font-size:12px}
+
+/* Breite Bildschirme mit Maus: die gewählte Kachel wird breiter und klappt auf */
+@media (min-width:901px){
+.tile.on{flex-grow:5}
+.tile.on .more{max-height:200px;opacity:1}
+.t-fj.on .photo img{transform:scale(1.06)}
 }
+/* Schmale Bildschirme: Kacheln untereinander, Infos immer sichtbar */
+@media (max-width:900px){
+.intro{padding:22px 20px 20px;text-align:left}
+.page{display:block;min-height:0}
+.tiles{display:block}
+.tile{min-height:0;padding:28px 20px 30px}
+.more{max-height:none;opacity:1}
+.t-fj .logo{height:44px;margin-top:16px}
+.t-fj .tile-claim{margin-top:18px;font-size:26px}
+.t-fj .photo{flex:none;aspect-ratio:16 / 9;min-height:0;margin-top:20px}
+.t-pps .mark{margin-top:18px;font-size:44px}
+.t-pps .tile-claim{padding-top:22px;font-size:24px}
+.t-wx .logo{width:120px;margin:8px 0 4px;padding:0;align-self:flex-start}
+.t-wx .tile-claim{font-size:27px}
+.foot{padding:16px 20px}
+}
+@media (prefers-reduced-motion:reduce){.tile,.more,.t-fj .photo img{transition:none}}
 </style>
-<style>
-/* 17.12. ausverkauft: Termin nicht mehr wählbar */
-.co-dates button:disabled,.special-dates button:disabled{opacity:.4;cursor:not-allowed;pointer-events:none}
-.offer-tasting .offer-photo img{object-position:50% 78%}
-/* Apes-Abschnitt mit nur noch einem Block (SchwApe entfernt) */
-.fleet-blocks{grid-template-rows:1fr!important}@media(min-width:821px){.fleet-layout,.fleet-image{max-height:600px}}@media(max-width:820px){.fleet-layout{min-height:0!important}}
-/* Wagyu-Karte: Logo statt Foto (Grund in Logofarbe, Logo vollständig sichtbar) */
-.offer-cards .offer-wagyu .offer-photo{background:#341031!important}
-/* Eventagentur-Block: Logo People Places Studio als Kopfbereich in Logofarbe */
-.fj-ag-head{margin-top:clamp(70px,9vw,130px);background:#f4f2ec;display:flex;align-items:center;justify-content:center;padding:clamp(22px,3.5vw,44px) 20px}.fj-ag-head img{display:block;height:clamp(120px,14vw,190px);width:auto}.fj-ag-head+.fj-ag{margin-top:0!important}/* kein Doppeltipp-Zoom auf dem Handy (Zwei-Finger-Zoom bleibt) */html,body,button,a,input,select,textarea,label,[role=button],[role=dialog]{touch-action:manipulation}.footer-ai{margin-top:-18px;padding-bottom:30px;font-size:11px;line-height:1.5;opacity:.65}.fj-ag-note{display:block;margin-top:14px;font-size:11px;line-height:1.5;opacity:.6}
-.offer-cards .offer-wagyu .offer-photo img{content:url("/media/wagyu-x-champagne.webp")!important;object-fit:contain!important;object-position:center!important;background:#341031!important;filter:none!important}.fj-billing-note{grid-column:1/-1;margin:2px 0 0;font-size:12px;opacity:.7;letter-spacing:0;text-transform:none}</style>
-<link rel="stylesheet" href="/wagyu/wagyu-event.css?v=wx-8" />
-<link rel="preload" as="font" type="font/ttf" href="/wagyu/fonts/Wagyu-Fuenf-Klar-Medium.ttf" crossorigin />
-<script src="/wagyu/wagyu-theme.js?v=wx-8" defer></script>
-<script src="/consent.js" defer></script><script src="/wagyu-checkout.js?v=wagyu-v3-6" defer></script>
-<script>
-(async()=>{
-const get=(p,n)=>Promise.all(Array.from({length:n},(_,i)=>fetch(`/${p}/${String(i).padStart(2,'0')}.txt${p==='j'?'?v=local-24':''}`).then(r=>{if(!r.ok)throw new Error(p+i);return r.arrayBuffer()})));
-const [cssBufs,jsBufs]=await Promise.all([get('c',5),get('j',4)]);
-const st=document.createElement('style');st.textContent=new TextDecoder().decode(await new Blob(cssBufs).arrayBuffer());
-const light=document.getElementById('fj-light-theme');
-document.head.insertBefore(st,light);document.head.appendChild(light);
-await import(URL.createObjectURL(new Blob(jsBufs,{type:'text/javascript'})));
-const paint=()=>{document.querySelectorAll('main h1,main h2,main h3').forEach(h=>{if(h.closest('.price-card,[role=dialog]'))return;const w=document.createTreeWalker(h,NodeFilter.SHOW_TEXT),nodes=[];let n;while(n=w.nextNode()){if(n.nodeValue.includes('.')&&!n.parentElement.classList.contains('op'))nodes.push(n)}nodes.forEach(t=>{const parts=t.nodeValue.split('.'),f=document.createDocumentFragment();parts.forEach((x,i)=>{f.appendChild(document.createTextNode(x));if(i<parts.length-1){const sp=document.createElement('span');sp.className='op';sp.textContent='.';f.appendChild(sp)}});t.parentNode.replaceChild(f,t)})})};
-paint();setTimeout(paint,1500);
-window.__fjReady&&window.__fjReady();
-})().catch(e=>{console.error('load failed',e);window.__fjReady&&window.__fjReady();document.body.insertAdjacentHTML('beforeend','<p style="font:16px sans-serif;padding:2rem">Seite konnte nicht geladen werden. Bitte neu laden.</p>')});
-</script>
 </head>
 <body>
-<div id="fj-intro" aria-hidden="true">
-<img class="bg" src="/media/iIHGNmWLvpGKKFQg.webp" alt="">
-<div class="shade"></div>
-<div class="veil"></div>
-<img class="logo" src="/media/csFvtthkGIvZbBJQ.svg" alt="">
+<div class="page">
+<a class="skip" href="#marken">Zu den drei Marken springen</a>
+
+<header class="intro">
+<h1>Ein Haus. Drei Marken.</h1>
+<p>Mobile Bar, Eventagentur und Eventreihe. Wohin möchtet ihr?</p>
+</header>
+
+<main class="tiles" id="marken">
+
+<a class="tile t-fj" href="/bar">
+<span class="tile-kind"><i aria-hidden="true"></i>Mobile Bar und Getränke</span>
+<img class="logo" src="/media/csFvtthkGIvZbBJQ.svg" alt="feine jungs" width="285" height="58" />
+<p class="tile-claim">Die Bar, die zu euch fährt.</p>
+<span class="photo"><img src="/media/iIHGNmWLvpGKKFQg.webp" alt="Die Bar-Ape von feine jungs" width="1050" height="1400" /></span>
+<span class="more"><ul>
+<li><i aria-hidden="true"></i>Pakete für Firmenevent, Bar-Abend, Sektempfang, Tasting und JGA</li>
+<li><i aria-hidden="true"></i>Sektempfang ab 29 € pro Person</li>
+<li><i aria-hidden="true"></i>Angebot innerhalb von 24 Stunden</li>
+</ul></span>
+<span class="go">Zu feine jungs</span>
+</a>
+
+<a class="tile t-pps" href="https://peopleplaces.studio/">
+<span class="tile-kind"><i aria-hidden="true"></i>Eventagentur</span>
+<span class="mark" role="img" aria-label="people places studio"><span aria-hidden="true">people</span><span aria-hidden="true">places</span><span aria-hidden="true">studio</span></span>
+<p class="tile-claim">Wir machen aus Anlässen besondere Events.</p>
+<span class="more"><ul>
+<li><i aria-hidden="true"></i>Location, Catering, Bar, Programm und Technik aus einer Hand</li>
+<li><i aria-hidden="true"></i>Für 20 bis 500 Gäste, mit festem oder offenem Budget</li>
+<li><i aria-hidden="true"></i>Ein Ansprechpartner, eine Rechnung</li>
+</ul></span>
+<span class="go">Zu People Places Studio</span>
+</a>
+
+<a class="tile t-wx" href="/wagyu">
+<span class="tile-kind"><i aria-hidden="true"></i>Eventreihe</span>
+<img class="logo" src="/wagyu/bildmarke.svg" alt="wagyu × champagne" width="220" height="212" />
+<p class="tile-claim">Fünf Wagyu-Gänge, fünf prickelnde Begleiter.</p>
+<span class="more"><ul>
+<li><i aria-hidden="true"></i>Fünf Gänge aus 100 % Fullblood Wagyu, fünf Gläser dazu</li>
+<li><i aria-hidden="true"></i>Freitag, 18. Dezember 2026, InfoTurm Stuttgart: 350 € pro Person</li>
+<li><i aria-hidden="true"></i>Auch als exklusiver Firmenabend buchbar</li>
+</ul></span>
+<span class="go">Zu wagyu × champagne</span>
+</a>
+
+</main>
+
+<footer class="foot">
+<span>feine jungs, People Places Studio und wagyu × champagne sind Marken der FEINE JUNGS GmbH.</span>
+<div>
+<a href="tel:+491777753688">0177 775 36 88</a>
+<a href="mailto:hello@feinejungs.de">hello@feinejungs.de</a>
+<a href="/impressum">Impressum</a>
+<a href="/datenschutz">Datenschutz</a>
+<a href="/agb">AGB</a>
+</div>
+<small>Hinweis: Einzelne Bilder und Grafiken auf dieser Website wurden mit KI erstellt.</small>
+</footer>
 </div>
 <script>
+/* Kacheln: Maus oder Tastatur wählt eine Kachel; ohne Eingabe wandert die Hervorhebung reihum. */
 (function(){
-const intro=document.getElementById('fj-intro');if(!intro)return;
-const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
-document.body.classList.add('fj-intro-on');
-let seen=false;try{seen=sessionStorage.getItem('fj-intro')==='1';sessionStorage.setItem('fj-intro','1')}catch(e){}
-const k=seen?.45:1;
-const wait=ms=>new Promise(r=>setTimeout(r,reduced?Math.min(ms,800):ms*k));
-const bg=intro.querySelector('.bg');
-const photo=new Promise(r=>{if(bg.complete)r();else{bg.onload=r;bg.onerror=r}setTimeout(r,6000)});
-const ready=new Promise(r=>{window.__fjReady=r;setTimeout(r,12000)});
-let done=false;
-const end=()=>{if(done)return;done=true;if(reduced)intro.classList.add('fade');intro.classList.add('out');document.body.classList.remove('fj-intro-on');setTimeout(()=>intro.remove(),450)};
-setTimeout(end,15000);
-(async()=>{
-await wait(120);intro.classList.add('s1');
-await Promise.all([wait(450),Promise.race([photo,wait(450)])]);intro.classList.add('s2');
-await Promise.all([wait(550),ready]);end();
-})();
+var wrap=document.getElementById('marken'),tiles=[].slice.call(wrap.querySelectorAll('.tile')),active=-1,paused=false;
+var still=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+function set(i){active=i;tiles.forEach(function(t,k){t.classList.toggle('on',k===i)})}
+tiles.forEach(function(t,i){
+t.addEventListener('mouseenter',function(){paused=true;set(i)});
+t.addEventListener('focus',function(){paused=true;set(i)});
+});
+wrap.addEventListener('mouseleave',function(){paused=false;set(-1)});
+wrap.addEventListener('focusout',function(e){if(!wrap.contains(e.relatedTarget)){paused=false;set(-1)}});
+if(!still)setInterval(function(){if(paused||document.hidden||window.innerWidth<901)return;set((active+1)%tiles.length)},3200);
+/* Zurück-Taste des Browsers: Zustand zurücksetzen */
+window.addEventListener('pageshow',function(){paused=false;set(-1)});
 })();
 </script>
-<div id="root"><div style="max-width:860px;margin:0 auto;padding:40px 20px;font-family:Arial,sans-serif;color:#20231f;background:#fff;line-height:1.6">
-<h1>feine jungs – Die Bar, die zu euch fährt.</h1>
-<p>Mobiler Eventservice der FEINE JUNGS GmbH für den Großraum Stuttgart: Bar- und Getränkeservice mit unseren Piaggio-Apes, Personal, Ausschank, Auf- und Abbau. Für Firmenfeiern, Weihnachtsfeiern, Hochzeiten, Geburtstage und Junggesellenabschiede von 8 bis 500 Gästen. Anfahrt bis 30 km inklusive.</p>
-<h2>Angebote und Preise (inkl. MwSt.)</h2>
-<ul>
-<li><strong>Firmenevent</strong> – Bar-Ape mit Team, Getränke-Ausschank und Service: ab 490 €</li>
-<li><strong>Privates Fest</strong> – Geburtstag, Hochzeit, Gartenparty: ab 390 €</li>
-<li><strong>Tasting</strong> – sechs Schaumweine, zwei Stunden: 55 € pro Person, als Champagner-Tasting 120 € pro Person</li>
-<li><strong>JGA</strong> – eine Stunde Schaumwein-Ausschank, Fr–So: 190 € + 15 € pro Person</li>
-<li><strong>Saturdays</strong> – Champagner und Austern am Samstag: 490 € Grundpauschale + 55 € pro Person</li>
-<li><strong>Wagyu × Champagner Tasting</strong> – InfoTurm Stuttgart, Do 17.12.2026 mit Champagner – ausverkauft; online buchbar: Fr 18.12.2026 mit Champagner &amp; Schaumwein 350 € pro Person</li>
-<li><strong>Gutscheine</strong> – Wertgutscheine ab 25 €, drei Jahre gültig (online kaufbar)</li>
-<li><strong><a href="/weihnachtsfeier" style="color:#606b55">Weihnachtsfeier</a></strong> und <strong><a href="/gluehwein" style="color:#606b55">Glühwein After Work</a></strong> (290 € Grundpreis + 12 € pro Person)</li>
-</ul>
-<p>Eventservice buchen: Paket konfigurieren, Richtpreis sehen, unverbindlich anfragen – das Angebot kommt innerhalb von 24 Stunden. Tickets und Gutscheine werden direkt im Warenkorb gekauft und sicher per Karte, Klarna oder Überweisung über Mollie bezahlt.</p>
-<h2>Kontakt</h2>
-<p>FEINE JUNGS GmbH · Weil der Städter Straße 12 · 71272 Renningen<br>Geschäftsführer: Ralph Walz · Amtsgericht Stuttgart HRB 802843 · USt-IdNr. DE460079942<br>Telefon <a href="tel:+491777753688" style="color:#606b55">+49 177 7753688</a> · <a href="mailto:hello@feinejungs.de" style="color:#606b55">hello@feinejungs.de</a></p>
-<p><a href="/impressum" style="color:#606b55">Impressum</a> · <a href="/agb" style="color:#606b55">AGB &amp; Widerrufsbelehrung</a> · <a href="/datenschutz" style="color:#606b55">Datenschutz</a> · <a href="/widerruf" style="color:#606b55">Vertrag widerrufen</a></p>
-</div></div>
 </body>
 </html>
