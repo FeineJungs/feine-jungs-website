@@ -39,7 +39,7 @@ function showErr(t){$('qErr').innerHTML=t?'<p class="msg" role="alert">'+t+'</p>
 
 function inquire(c){
  ensureCss();close();if(window.fjCheckout)window.fjCheckout.close();cfg=c||{};quote=null;
- var k=cfg.config||{},ct=cfg.contact||{},firma=k.customer_type==='firma',title=LABEL[k.pkg]||'Event';
+ var k=cfg.config||{},ct=cfg.contact||{},firma=k.customer_type==='firma',title=k.pkg==='wagyufirma'&&!firma?'Wagyu × Champagner (Privat)':LABEL[k.pkg]||'Event';
  root=document.createElement('div');root.className='fjq';root.setAttribute('role','dialog');root.setAttribute('aria-modal','true');root.setAttribute('aria-labelledby','fjqH');
  root.innerHTML='<div class="fjq-b"><button type="button" class="fjq-x" aria-label="Schließen">×</button><div id="qBody">'
  +'<h2 id="fjqH">Anfrage<i>.</i></h2><p class="sum"><b>'+esc(title)+'</b> · '+wday(k.date)+', '+deDate(k.date)+' · '+esc(k.time)+' Uhr · '+k.people+' Gäste</p>'
@@ -77,7 +77,7 @@ function inquire(c){
 function send(e){
  e.preventDefault();showErr('');var f=$('qForm');if($('qHp').value)return;
  if(!f.checkValidity()){f.reportValidity();return}
- var k=cfg.config||{},firma=k.customer_type==='firma',lab=LABEL[k.pkg]||'Event',occ=k.occasion&&k.occasion!==lab?lab+' · '+k.occasion:lab;
+ var k=cfg.config||{},firma=k.customer_type==='firma',lab=k.pkg==='wagyufirma'&&!firma?'Wagyu × Champagner (Privat)':LABEL[k.pkg]||'Event',occ=k.occasion&&k.occasion!==lab?lab+' · '+k.occasion:lab;
  var ex=[];if(k.drinks)ex.push('Getränkepauschale');if(k.tasting_champagne)ex.push('Champagner-Tasting');if(k.jga_champagne)ex.push('Champagner');if(k.oysters)ex.push(k.oysters+' Austern');if(k.punsch)ex.push('Kinderpunsch');
  var msg=['Format: '+occ+' · '+deDate(k.date)+' · '+k.time+' Uhr · '+k.people+' Gäste'+(k.duration&&k.pkg!=='gluehwein'&&k.pkg!=='wagyufirma'?' · '+k.duration+' Std'+(k.extra_hours?' (+'+k.extra_hours+')':''):''),ex.length?'Extras: '+ex.join(', '):'',val('qPlace')?'Veranstaltungsort: '+val('qPlace'):'',val('qMsg')?'\n'+val('qMsg'):''].filter(Boolean).join('\n');
  var go=$('qGo');go.disabled=true;go.textContent='WIRD GESENDET …';
