@@ -4,10 +4,14 @@
 <meta charset="UTF-8" />
 <script>
 /* Rückkehr von der Zahlung (?bestellung=…, ?buchung=…) und alte Sprungmarken der bisherigen Startseite
-   gehören zur feine-jungs-Seite unter /bar. Vor allem anderen weiterleiten. */
+   gehören zur feine-jungs-Seite unter /bar, Ticket-Direktlinks (?event=…) und der Wagyu-Abschnitt zu /wagyu,
+   die Eventagentur zu peopleplaces.studio. Vor allem anderen weiterleiten. */
 (function(){try{var l=location,q=new URLSearchParams(l.search),h=l.hash.slice(1),
-ids=['anfrage','angebote','konzept','momente','termine','erlebnisse','eventagentur','wagyu','barabend','corporate','jga','sektempfang','tasting','saturdays','top','inhalt','cookie-einstellungen'];
-if(q.has('bestellung')||q.has('buchung')||q.has('ref')||ids.indexOf(h)>-1)l.replace('/bar'+l.search+l.hash)}catch(e){}})();
+bar=['anfrage','angebote','konzept','momente','termine','gutscheine','barabend','corporate','jga','sektempfang','tasting','saturdays','top','inhalt','cookie-einstellungen'];
+if(q.has('bestellung')||q.has('buchung')||q.has('ref'))l.replace('/bar'+l.search+l.hash);
+else if(q.has('event')||h==='erlebnisse'||h==='wagyu')l.replace('/wagyu'+l.search);
+else if(h==='eventagentur')l.replace('https://peopleplaces.studio/');
+else if(bar.indexOf(h)>-1)l.replace('/bar'+l.search+l.hash)}catch(e){}})();
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>feine jungs – Mobile Bar, Eventagentur und wagyu × champagne | Region Stuttgart</title>

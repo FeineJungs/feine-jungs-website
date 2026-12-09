@@ -21,7 +21,8 @@ Quelle der Website **feinejungs.de** (FEINE JUNGS GmbH). Dieses Repository ist d
 | `public/j/00–03.txt` | Bundle der feine-jungs-Seite (minifiziertes JavaScript, Routen `/`, `/bar`, `/weihnachtsfeier`, `/wagyu`), in 4 Teile zerlegt; der Lader in `bar.html` setzt sie zusammen |
 | `public/c/00–04.txt` | Tailwind-CSS der feine-jungs-Seite, ebenfalls zerlegt |
 | `public/wagyu.html` | Eventseite **feinejungs.de/wagyu** (`/wagyu-x-champagne` leitet dorthin weiter): wird von `tools/wagyu-page.js` aus `bar.html` erzeugt, gleiches Bundle (Route `/wagyu`), zeigt nur den Wagyu-Abschnitt; Buchung direkt auf der Seite, Direktlink zum Dialog: `/wagyu?event=2026-12-17` bzw. `…-18` |
-| `public/*.html` | Unterseiten: `weihnachtsfeier`, `gluehwein` (auch `/afterwork`), `eventagentur`, `einloesen`, `widerruf`, `agb`, `impressum`, `datenschutz` |
+| `public/*.html` | Unterseiten: `weihnachtsfeier`, `gluehwein` (auch `/afterwork`), `einloesen`, `widerruf`, `agb`, `impressum`, `datenschutz`. `eventagentur.html` liegt noch im Ordner, `/eventagentur` leitet aber auf peopleplaces.studio weiter (`vercel.json`). |
+| Marken getrennt | Auf `/bar` blendet ein Stilblock in `bar.html` den Eventagentur-Block und den großen Wagyu-Block aus; beide stecken weiter im Bundle, weil `/wagyu` denselben Baustein nutzt. Gutscheine (`#gutscheine`) und die Wagyu-Karte bei den Angeboten bleiben auf `/bar`. |
 | `public/broschuere.html`, `public/broschuere/` | Broschüre **feinejungs.de/broschuere** (Link im Fußbereich der Startseite): Seiten als Bilder (`seite-1…5.webp`) und `feine-jungs-broschuere.pdf` zum Herunterladen. Quelle ist das Design-Artifact „feine jungs – Broschüre“; bei Änderungen Bilder und PDF neu erzeugen und ersetzen |
 | `public/consent.js`, `consent-base.js` | Cookie-Einwilligung, Fußbereich und Feinschliff der Unterseiten (u. a. Tanz-am-Berg-Bilder, KI-Hinweis) |
 | `public/checkout.js`, `anfrage.js` | Gutschein-/Warenkorb-Kasse und Anfrageformular |
