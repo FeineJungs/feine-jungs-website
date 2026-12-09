@@ -91,7 +91,7 @@
       f.innerHTML='<div class="wrap"><figure style="margin:0"><img src="'+IMG+'gluehwein.webp" alt="Glühwein-Station an der Ape mit Lichterketten bei Tanz am Berg" loading="lazy" style="width:100%;aspect-ratio:16/10;object-fit:cover;object-position:50% 35%;display:block;background:#e6e8e3"><figcaption class="note" style="margin-top:12px">Unsere Glühwein-Ape im Einsatz · Tanz am Berg, Oktober 2026</figcaption></figure></div>';
       a2.parentNode.insertBefore(f,a2);
     }
-    if(p==='/'||p===''){
+    if(p==='/bar'){
       var refs=document.querySelector('.references');
       if(refs&&!refs.querySelector('[data-tab]')){var sp=document.createElement('span');sp.setAttribute('data-tab','1');sp.textContent='Tanz am Berg';refs.appendChild(sp)}
     }

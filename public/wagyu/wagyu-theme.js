@@ -30,7 +30,7 @@
     document.addEventListener('click', function (e) {
       var a = e.target.closest && e.target.closest('a[href^="#"]'); if (!a) return;
       var h = a.getAttribute('href');
-      if (h === '#inhalt' || h === '#cookie-einstellungen' || h === '#erlebnisse') return;
+      if (h === '#inhalt' || h === '#cookie-einstellungen' || h === '#erlebnisse' || h === '#gutscheine') return;
       e.preventDefault(); e.stopPropagation();
       location.href = '/bar' + (h === '#top' || h === '#' ? '' : h);
     }, true);
