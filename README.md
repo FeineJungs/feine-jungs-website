@@ -16,7 +16,7 @@ Quelle der Website **feinejungs.de** (FEINE JUNGS GmbH). Dieses Repository ist d
 
 | Pfad | Inhalt |
 |---|---|
-| `public/index.html` | Startseite **feinejungs.de**: Auswahl der drei Marken (feine jungs → `/bar`, People Places Studio → peopleplaces.studio, wagyu × champagne → `/wagyu`). Eigenständige Seite ohne Bundle, ohne Cookies. Ein Skript im Kopf leitet Zahlungsrückkehr (`?bestellung=`, `?buchung=`) und alte Sprungmarken (`#anfrage` …) nach `/bar` weiter |
+| `public/index.html` | Startseite **feinejungs.de**: Auswahl der drei Marken (feine jungs → `/bar`, People Places Studio → peopleplaces.studio, wagyu × champagne → `/wagyu`). Eigenständige Seite ohne Bundle, ohne Cookies. Jede Kachel hat eine eigene Bewegung (feine jungs: Logo fährt herein, bremst und zieht eine orange Fahrspur; People Places Studio: Balken decken den Schriftzug auf; wagyu × champagne: Gläser füllen sich), einmal pro Besuch: beim Laden kurz nacheinander, am Handy beim Scrollen ins Bild; mit „weniger Bewegung“ im Gerät oder ohne JavaScript steht alles sofort fertig da. Das Wagyu-Zeichen ist dafür inline eingebettet (gleiche Pfade wie `wagyu/bildmarke.svg`). Ein Skript im Kopf leitet Zahlungsrückkehr (`?bestellung=`, `?buchung=`) und alte Sprungmarken (`#anfrage` …) nach `/bar` weiter |
 | `public/bar.html` | feine-jungs-Seite **feinejungs.de/bar** (bis Dezember 2026 die Startseite): lädt das kompilierte Preact-Bundle (`j/`) und das CSS (`c/`), enthält kleine CSS-Ergänzungen im `<style>`-Block |
 | `public/j/00–03.txt` | Bundle der feine-jungs-Seite (minifiziertes JavaScript, Routen `/`, `/bar`, `/weihnachtsfeier`, `/wagyu`), in 4 Teile zerlegt; der Lader in `bar.html` setzt sie zusammen |
 | `public/c/00–04.txt` | Tailwind-CSS der feine-jungs-Seite, ebenfalls zerlegt |
