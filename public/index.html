@@ -100,6 +100,8 @@ body{background:#fff;color:#121212;font-family:Arial,Helvetica,sans-serif;-webki
 .t-wx .logo{width:120px;margin:8px 0 4px;padding:0;align-self:flex-start}
 .t-wx .tile-claim{font-size:27px}
 .foot{padding:16px 20px}
+/* KI-Hinweis bleibt auf dem Handy einzeilig: Schriftgröße folgt der Bildschirmbreite */
+.foot small{font-size:min(12px,calc((100vw - 40px) / 36.5))}
 }
 @media (prefers-reduced-motion:reduce){.tile,.more{transition:none}}
 </style>
