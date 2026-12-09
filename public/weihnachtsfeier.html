@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <meta charset="UTF-8" />
-<script>/* Weihnachtsfeier 2026: ab 24.12.2026 leitet die Seite automatisch auf /bar um */if(Date.now()>=Date.parse("2026-12-24T00:00:00+01:00"))location.replace("/bar")</script>
+<script>/* Saisonseite: außerhalb 1.11.–23.12. leitet sie automatisch auf /bar um */if((function(){var d;try{d=new Intl.DateTimeFormat("sv-SE",{timeZone:"Europe/Berlin"}).format(new Date()).slice(5)}catch(e){var n=new Date();d=("0"+(n.getMonth()+1)).slice(-2)+"-"+("0"+n.getDate()).slice(-2)}return d<"11-01"||d>"12-23"})())location.replace("/bar")</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <meta name="description" content="Weihnachtsfeier mit feine jungs: Euer mobiler Eventservice für die Weihnachtsfeier: Bar-Module, Getränke, Personal und Service aus einer Hand – auf Wunsch mit unseren Apes." />
 <meta name="theme-color" content="#606b55" />
@@ -174,7 +174,7 @@ footer .links{display:flex;gap:22px;font-family:"IBM Plex Mono",monospace;font-s
 <main>
   <section class="intro">
     <div class="wrap">
-      <span class="label">Weihnachtsfeier · Dezember 2026</span>
+      <span class="label">Weihnachtsfeier · Dezember <span id="fjJahr">2026</span></span>
       <h1>Weihnachtsfeier?<br />Machen wir<span>.</span></h1>
       <p class="lead">Wir kommen zu euch – ins Büro, in die Halle oder auf den Hof. Mobile Bar-Module, Getränke, Personal und Service aus einer Hand – auf Wunsch mit unseren Apes als Hingucker. Ihr feiert.</p>
       <div class="deal" id="deal" hidden><div class="deal-pct">−20 %</div><div class="deal-txt"><span id="dealDays">Frühbucher · nur bis 31.10.</span><strong><s>490 €</s>ab 392 €</strong><small>auf den Grundpreis eurer Weihnachtsfeier</small></div></div>
@@ -351,7 +351,7 @@ document.addEventListener("click",e=>{if(!tPanel.hidden&&!e.target.closest(".fj-
 ["people","extra","drinks"].forEach(id=>$(id).addEventListener("input",update));
 const iso=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
 const blocked=new Set();let availStatus="loading",monthOff=0;const todayIso=iso(new Date(Date.now()+7*864e5));
-const QUOTA=12,DEC="2026-12";function decCount(){let c=0;blocked.forEach(d=>{if(d.startsWith(DEC))c++});return c}
+const QUOTA=12,DEC=new Date().getFullYear()+"-12";try{document.getElementById("fjJahr").textContent=new Date().getFullYear()}catch(e){}function decCount(){let c=0;blocked.forEach(d=>{if(d.startsWith(DEC))c++});return c}
 const MONTHS=new Intl.DateTimeFormat("de-DE",{month:"long",year:"numeric"});
 function renderCal(){const base=new Date();const pair=$("calPair");pair.innerHTML="";
 for(let k=0;k<2;k++){const m=new Date(base.getFullYear(),base.getMonth()+monthOff+k,1);const y=m.getFullYear(),mo=m.getMonth();const first=(new Date(y,mo,1).getDay()+6)%7,days=new Date(y,mo+1,0).getDate();
