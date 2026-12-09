@@ -14,7 +14,7 @@ function swap(re, to, label) {
 }
 
 const TITLE = 'wagyu × champagne – 17. & 18.12.2026 im InfoTurm Stuttgart | feine jungs'
-const DESC = 'Fünf Wagyu-Gänge aus 100 % Fullblood Wagyu, fünf prickelnde Begleiter. Fleischsommelier Luz meets feine jungs im InfoTurm Stuttgart – Do 17.12. mit Champagner (390 €), Fr 18.12. mit Champagner & Schaumwein (350 €). Plätze direkt online buchen.'
+const DESC = 'Fünf Wagyu-Gänge aus 100 % Fullblood Wagyu, fünf prickelnde Begleiter. Fleischsommelier Luz meets feine jungs im InfoTurm Stuttgart – Do 17.12. mit Champagner (ausverkauft), Fr 18.12. mit Champagner & Schaumwein (350 €). Plätze direkt online buchen.'
 const URL = 'https://feinejungs.de/wagyu'
 const IMG = 'https://feinejungs.de/media/og-wagyu.jpg'
 
