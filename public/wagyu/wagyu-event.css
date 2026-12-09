@@ -10,7 +10,7 @@
   padding:0 clamp(20px,4.2vw,56px);overflow:hidden}
 .wx-event *{box-sizing:border-box}
 .wx-top,.wx-bottom{display:flex;align-items:center;justify-content:space-between;gap:20px}
-.wx-top{min-height:86px}
+.wx-top{min-height:86px;position:relative;z-index:1}
 .wx-wordmark{font-family:var(--wx-serif);font-weight:500;font-size:clamp(20px,1.9vw,27px);line-height:1;letter-spacing:-.04em;white-space:nowrap}
 .wx-cross{color:var(--wx-coral);display:inline-block;font-size:1.25em;line-height:.8;margin:0 .12em}
 .wx-label,.wx-bottom,.wx-eyebrow,.wx-facts span,.wx-prices span,.wx-caption{font-size:10px;font-weight:700;letter-spacing:.12em;line-height:1.45}
@@ -180,7 +180,16 @@ html #fj-wg .sp{border-color:var(--wx-line);border-top-color:var(--wx-coral)}
 /* Eigene Eventseite feinejungs.de/wagyu (public/wagyu.html, Klasse am <html>):
    nur Kopfzeile, Abschnitt „Erlebnisse“ (Wagyu + Gutscheine) und Fußbereich. */
 html.fj-wagyu-page main#inhalt>section:not(#erlebnisse){display:none!important}
-html.fj-wagyu-page #erlebnisse{margin-top:clamp(24px,4vw,56px)!important;padding-top:0!important}
+html.fj-wagyu-page #erlebnisse{margin-top:0!important;padding-top:0!important;padding-inline:0!important;max-width:none!important}
+
+/* Eventseite /wagyu ohne Weißraum: Der dunkle Block beginnt direkt unter der Kopfzeile und läuft randlos,
+   die Gutschein-Fläche darunter ebenfalls. Die Etikettenzeile über dem Block entfällt (ihre Angaben stehen im Block).
+   Der Innenabstand entspricht dem Seitenrand von .fj-wrap, damit der Inhalt mit dem Logo in der Kopfzeile fluchtet. */
+html.fj-wagyu-page #erlebnisse>.special-event-head{display:none!important}
+html.fj-wagyu-page #erlebnisse>.wx-event,
+html.fj-wagyu-page #erlebnisse>.gift-feature{padding-inline:max(clamp(23px,4.7vw,82px),calc(50vw - 798px))}
+@media (max-width:640px){html.fj-wagyu-page #erlebnisse>.wx-event{padding-inline:20px}}
+@media (max-width:600px){html.fj-wagyu-page #erlebnisse>.gift-feature{padding-inline:18px}}
 
 /* Eventseite /wagyu: kurzes Menü. Nur „Gutscheine“, „Alle Marken“ und der Warenkorb bleiben;
    die übrigen Punkte gehören zur feine-jungs-Seite /bar (das Logo führt weiter dorthin). */
