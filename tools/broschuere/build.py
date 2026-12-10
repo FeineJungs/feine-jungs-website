@@ -20,8 +20,8 @@ WX_SVG = WX_SVG.replace('class="logo"', 'class="wx-logo"')
 from PIL import Image
 SRC = ROOT / "public/media"
 TMP = HERE / "_bilder"
-for f in ["iIHGNmWLvpGKKFQg.webp", "npfIKTRGeFvWKxya.webp", "tLdJzhPiMGuWRBgP.webp", "stall.webp",
-          "tanz-am-berg/wald.webp", "tanz-am-berg/dj.webp"]:
+for f in ["iIHGNmWLvpGKKFQg.webp", "tLdJzhPiMGuWRBgP.webp", "stall.webp",
+          "tanz-am-berg/dj.webp"]:
     out = TMP / f.replace(".webp", ".jpg")
     out.parent.mkdir(parents=True, exist_ok=True)
     im = Image.open(SRC / f).convert("RGB")
@@ -160,6 +160,22 @@ h2 em{font-style:normal;color:var(--ac)}
 .ref .nums b{display:block;font-size:15pt;color:#fff;letter-spacing:-.02em}
 .ref .ph{background-size:cover;background-position:center}
 
+/* People Places Studio: Beispiele */
+.exhead{flex:none;background:#F6D906;padding:9mm 14mm 8mm}
+.exhead h2{margin-top:4mm;font-size:22pt}
+.exhead p{margin:2.5mm 0 0;font-size:10pt;line-height:1.5;max-width:165mm}
+.exgrid{flex:1;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:6mm 6mm;padding:8mm 14mm 0;min-height:0}
+.exgrid figure{margin:0;display:flex;flex-direction:column;min-height:0}
+.exgrid .ph{flex:1;background-size:cover;background-position:center}
+.exgrid figcaption{padding-top:2.6mm;border-bottom:.6mm solid #8B3DFF;padding-bottom:2.4mm}
+.exgrid figcaption b{display:block;font-size:10.5pt}
+.exgrid figcaption span{display:block;margin-top:.6mm;font-size:8.4pt;line-height:1.4;color:#4a4a4a}
+.excta{flex:none;margin:7mm 14mm 9mm;background:#121212;color:#fff;padding:5mm 6mm;display:flex;justify-content:space-between;align-items:center;gap:6mm}
+.excta h4{margin:0;font-size:13pt}
+.excta p{margin:1.2mm 0 0;font-size:8.6pt;color:#d8d8d8}
+.excta .go{background:#8B3DFF;color:#fff;flex:none}
+.excta small{display:block;margin-top:1.5mm;font-size:7pt;color:#9a9a9a}
+
 /* wagyu × champagne: ganze Seite im Event-Stil */
 .page.wx{background:#341031;color:#FEF5E3}
 .wx .band{border-bottom:.3mm solid rgba(254,245,227,.18)}
@@ -229,9 +245,9 @@ p1 = f"""
   <div class="col fj"><h4>feine jungs</h4><h5>Mobile Bar und Getränke</h5><p>Bar-Module oder Bar-Ape, Getränke, Team und Service. Für Firmen und private Feiern.</p>
    <ul class="dots">{li(["Firmenevent, Weihnachtsfeier, Glühwein After Work", "Bar-Abend, Sektempfang, Tasting, JGA, Saturdays", "8 bis 500 Gäste"])}</ul><span class="pg">Seite 2 →</span></div>
   <div class="col pps"><h4>People Places Studio</h4><h5>Eventagentur</h5><p>Das ganze Event nach eurem Budget, von der Location bis zum Ablauf.</p>
-   <ul class="dots">{li(["Location, Catering, Programm und Technik", "20 bis 500 Gäste, festes oder offenes Budget", "Ein Ansprechpartner, eine Rechnung"])}</ul><span class="pg">Seite 3 →</span></div>
+   <ul class="dots">{li(["Location, Catering, Programm und Technik", "20 bis 500 Gäste, festes oder offenes Budget", "Ein Ansprechpartner, eine Rechnung"])}</ul><span class="pg">Seite 3 und 4 →</span></div>
   <div class="col wx"><h4>wagyu × champagne</h4><h5>Eventreihe</h5><p>Unser eigener Abend: fünf Wagyu-Gänge, fünf prickelnde Begleiter.</p>
-   <ul class="dots">{li(["100 % Fullblood Wagyu, Champagner und Schaumwein", "Im InfoTurm Stuttgart", "Öffentlich oder exklusiv für eure Gäste"])}</ul><span class="pg">Seite 4 →</span></div>
+   <ul class="dots">{li(["100 % Fullblood Wagyu, Champagner und Schaumwein", "Im InfoTurm Stuttgart", "Öffentlich oder exklusiv für eure Gäste"])}</ul><span class="pg">Seite 5 →</span></div>
  </div>
 </div>
 <div class="foot">
@@ -283,7 +299,7 @@ p2 = f"""
   </div>
  </div>
  <div class="fjrow">
-  <div class="ph" style="background-image:url('{M}npfIKTRGeFvWKxya.jpg')"></div>
+  <div class="ph" style="background-image:url('fotos/ralph-bar.jpg');background-position:50% 20%"></div>
   <div class="ph" style="background-image:url('{M}tLdJzhPiMGuWRBgP.jpg')"></div>
   <div class="box">
    <div><span class="k">Das Add-on</span><h4>Unsere Apes.</h4><p>Die Bar-Ape als Hingucker für Schaumwein, Champagner und Bier – zu jedem Event dazubuchbar.</p></div>
@@ -304,7 +320,7 @@ p3 = f"""
   <p class="claim">Wir machen aus Anlässen besondere Events.</p>
   <a class="go" href="https://peopleplaces.studio/">peopleplaces.studio</a>
  </div>
- <div class="img" style="background-image:url('{M}tanz-am-berg/wald.jpg');background-position:50% 40%"></div>
+ <div class="img" style="background-image:url('fotos/pps-markenlaunch-dachterrasse.jpg');background-position:60% 50%"></div>
 </div>
 <div class="body">
  <h2>Ihr nennt das Budget. Wir machen den Rest<em>.</em></h2>
@@ -337,7 +353,31 @@ p3 = f"""
 </div>
 </section>"""
 
-# ---------- Seite 4: wagyu × champagne ----------
+# ---------- Seite 4: People Places Studio – Beispiele ----------
+def ex(img, title, text, pos="center"):
+    return f'<figure><div class="ph" style="background-image:url(\'fotos/{img}\');background-position:{pos}"></div><figcaption><b>{title}</b><span>{text}</span></figcaption></figure>'
+
+p3b = f"""
+<section class="page pps">
+{TOPBAR}
+<div class="exhead">
+ <span class="kind"><i></i>Eventagentur · People Places Studio</span>
+ <h2>So kann euer Event aussehen<em>.</em></h2>
+ <p>Vom Sommerfest bis zur Weihnachtsfeier: Wir finden die Location und stellen alles zusammen, was euer Anlass braucht.</p>
+</div>
+<div class="exgrid">
+ {ex("pps-weihnachtsfeier-ballsaal.jpg", "Weihnachtsfeier im Ballsaal", "Saal, Menü, Getränke, Tischplan, Dekoration und Ablauf.")}
+ {ex("pps-sommerfest-see.jpg", "Sommerfest am See", "Location am Wasser, Catering, Bar, Live-Musik und Lounge-Möbel.", "60% center")}
+ {ex("pps-empfang-museum.jpg", "Empfang im Museum", "Museum als Location, Bar, Blumen und Service.")}
+ {ex("pps-finca-dinner.jpg", "Dinner auf der Finca", "Lange Tafel im Innenhof, Menü, Live-Musik und Kerzenlicht.")}
+</div>
+<div class="excta">
+ <div><h4>Euer Anlass ist nicht dabei?</h4><p>Schildert ihn uns – ihr bekommt innerhalb von 24 Stunden einen Vorschlag.</p><small>Beispielbilder, mit KI erstellt.</small></div>
+ <a class="go" href="https://peopleplaces.studio/">peopleplaces.studio</a>
+</div>
+</section>"""
+
+# ---------- Seite 5: wagyu × champagne ----------
 p4 = f"""
 <section class="page wx">
 {TOPBAR}
@@ -402,7 +442,7 @@ p5 = f"""
 html = f"""<!doctype html>
 <html lang="de"><head><meta charset="utf-8"><title>feine jungs – Broschüre</title>
 <style>{CSS}</style></head><body>
-{p1}{p2}{p3}{p4}{p5}
+{p1}{p2}{p3}{p3b}{p4}{p5}
 </body></html>"""
 (HERE / "broschuere.html").write_text(html)
 print("geschrieben:", HERE / "broschuere.html")
