@@ -20,7 +20,7 @@ WX_SVG = WX_SVG.replace('class="logo"', 'class="wx-logo"')
 from PIL import Image
 SRC = ROOT / "public/media"
 TMP = HERE / "_bilder"
-for f in ["iIHGNmWLvpGKKFQg.webp", "tLdJzhPiMGuWRBgP.webp", "stall.webp",
+for f in ["iIHGNmWLvpGKKFQg.webp", "tLdJzhPiMGuWRBgP.webp", "oJPdEXBJbZevXUED.webp", "stall.webp",
           "tanz-am-berg/dj.webp"]:
     out = TMP / f.replace(".webp", ".jpg")
     out.parent.mkdir(parents=True, exist_ok=True)
@@ -299,7 +299,7 @@ p2 = f"""
   </div>
  </div>
  <div class="fjrow">
-  <div class="ph" style="background-image:url('fotos/ralph-bar.jpg');background-position:50% 20%"></div>
+  <div class="ph" style="background-image:url('{M}oJPdEXBJbZevXUED.jpg');background-position:50% 35%"></div>
   <div class="ph" style="background-image:url('{M}tLdJzhPiMGuWRBgP.jpg')"></div>
   <div class="box">
    <div><span class="k">Das Add-on</span><h4>Unsere Apes.</h4><p>Die Bar-Ape als Hingucker für Schaumwein, Champagner und Bier – zu jedem Event dazubuchbar.</p></div>
