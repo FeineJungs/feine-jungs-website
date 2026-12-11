@@ -1,34 +1,33 @@
-/* FEINE JUNGS – optionale Werbe-Messung (Google Ads + Meta-Pixel)
-   Ralph trägt hier die echten Kennungen ein. Solange ein Wert leer oder ein Platzhalter ist,
-   wird nichts geladen und nichts gesendet – auch kein Request an Google oder Meta.
-   Geladen wird nur nach Einwilligung im Cookie-Banner („Alle akzeptieren“), analog zu GA4
-   (Schlüssel fj-consent-v2 in consent-base.js).
-   Sobald eine Kennung aktiv ist, den Abschnitt in der Datenschutzerklärung prüfen.
-   Formular-Erfolg ruft window.fjTrackInquiry() auf (Anfrage-Dialog, /weihnachtsfeier, /gluehwein). */
+/* FEINE JUNGS – Werbe-Messung
+   Google Ads, Konto 370-180-7980, Conversion „Lead-Formular senden“ (SUBMIT_LEAD_FORM).
+   gtag lädt nur nach „Alle akzeptieren“ (Schlüssel fj-consent-v3, dieselbe Schwelle wie GA4
+   in consent-base.js). Eine erfolgreiche Anfrage ruft fjTrackInquiry() auf und sendet
+   gtag('event','conversion',{send_to:'AW-18225926550/xFhzCPTh5LscEJaj5vJD'}).
+   Meta-Pixel: keine ID hinterlegt, bleibt aus. Es wird kein Meta-Skript geladen. */
 (function () {
   var CFG = window.FJ_TRACKING = {
-    /* Google Ads Conversion ID, Format AW- und Ziffern, z. B. 'AW-1234567890'. */
-    googleAdsId: 'AW-XXXXXXXXX',
-    /* Conversion-Label aus Google Ads zum Ereignis „Anfrage gesendet“. Leer = kein Conversion-Event. */
-    googleAdsConversionLabel: '',
-    /* Meta-Pixel-ID, nur Ziffern, z. B. '123456789012345'. */
+    googleAdsId: 'AW-18225926550',
+    /* Voller send_to der aktiven Conversion-Aktion. Leer oder ungültig = kein Conversion-Event. */
+    googleAdsSendTo: 'AW-18225926550/xFhzCPTh5LscEJaj5vJD',
+    /* Meta-Pixel-ID, nur Ziffern. Leer = aus. */
     metaPixelId: ''
   };
 
   function adsId() {
     return /^AW-\d{5,}$/.test(String(CFG.googleAdsId || '').trim()) ? String(CFG.googleAdsId).trim() : '';
   }
-  function adsLabel() {
-    var v = String(CFG.googleAdsConversionLabel || '').trim();
-    if (!v || /platzhalter|todo|xxx/i.test(v) || /^(AW-)?X+$/i.test(v)) return '';
-    return /^[A-Za-z0-9_-]{8,}$/.test(v) ? v : '';
+  function adsSendTo() {
+    var v = String(CFG.googleAdsSendTo || '').trim();
+    var id = adsId();
+    if (!id || v.indexOf(id + '/') !== 0) return '';
+    return /^AW-\d{5,}\/[A-Za-z0-9_-]{8,}$/.test(v) ? v : '';
   }
   function pixelId() {
     var v = String(CFG.metaPixelId || '').trim();
     return /^\d{8,20}$/.test(v) ? v : '';
   }
   function consentGranted() {
-    try { return localStorage.getItem('fj-consent-v2') === 'granted'; } catch (e) { return false; }
+    try { return localStorage.getItem('fj-consent-v3') === 'granted'; } catch (e) { return false; }
   }
 
   function loadMeta(id) {
@@ -76,11 +75,11 @@
     var now = Date.now();
     if (now - lastFire < 4000) return;
     load();
-    var aw = adsId(), label = adsLabel(), px = pixelId();
-    if (!aw && !px) return;
+    var sendTo = adsSendTo(), px = pixelId();
+    if (!sendTo && !px) return;
     lastFire = now;
-    if (aw && label && window.gtag) {
-      window.gtag('event', 'conversion', { send_to: aw + '/' + label });
+    if (sendTo && window.gtag) {
+      window.gtag('event', 'conversion', { send_to: sendTo });
     }
     if (px && window.fbq) window.fbq('track', 'Lead');
   };

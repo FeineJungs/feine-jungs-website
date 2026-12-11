@@ -1,6 +1,6 @@
 /* feine jungs – Cookie-Einwilligung, Google Analytics (nur nach Zustimmung), Rechtstexte */
 (function(){
-  var GA_ID='G-PYN5JWD7T4', KEY='fj-consent-v2';
+  var GA_ID='G-PYN5JWD7T4', KEY='fj-consent-v3';
   window.dataLayer=window.dataLayer||[];
   window.gtag=window.gtag||function(){dataLayer.push(arguments);};
   function loadGA(){
@@ -46,7 +46,7 @@
     var st=document.createElement('style'); st.textContent=css; document.head.appendChild(st);
     var d=document.createElement('div'); d.className='fj-cc'; d.id='fjCookie';
     d.setAttribute('role','dialog'); d.setAttribute('aria-live','polite'); d.setAttribute('aria-label','Cookie-Einwilligung');
-    d.innerHTML='<p><b>Kurz gefragt<i>.</i></b>Wir würden gerne anonym messen, wie unsere Seite genutzt wird (Google Analytics). Das ist freiwillig – ohne eure Zustimmung wird nichts geladen und kein Analyse-Cookie gesetzt. Notwendige Speicherungen (z. B. euer Warenkorb) bleiben davon unberührt. Details in der <a href="/datenschutz">Datenschutzerklärung</a>.</p>'
+    d.innerHTML='<p><b>Kurz gefragt<i>.</i></b>Wir würden gerne messen, wie unsere Seite genutzt wird (Google Analytics), und bei einer abgeschickten Anfrage erfassen, ob sie über eine Google-Anzeige kam (Google Ads). Beides ist freiwillig – ohne „Alle akzeptieren“ wird nichts davon geladen. Notwendige Speicherungen (z. B. euer Warenkorb) bleiben unberührt. Details in der <a href="/datenschutz">Datenschutzerklärung</a>.</p>'
       +'<div class="fj-cc-btns"><button type="button" id="fjCcNo">Nur notwendige</button><button type="button" class="pri" id="fjCcYes">Alle akzeptieren</button></div>';
     document.body.appendChild(d);
     function decide(v){ try{localStorage.setItem(KEY,v);localStorage.setItem(KEY_AT,String(Date.now()));}catch(e){} d.classList.remove('in'); setTimeout(function(){d.classList.remove('show');},400); if(v==='granted'){window['ga-disable-'+GA_ID]=false;if(window.fjAllowAds)window.fjAllowAds();loadGA();document.dispatchEvent(new Event('fj-consent-granted'));} else {stopGA();if(window.fjStopAds)window.fjStopAds();} }

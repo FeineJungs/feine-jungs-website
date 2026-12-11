@@ -1,8 +1,8 @@
 /* feine jungs – Lader: Cookie-Einwilligung/Rechtstexte (consent-base.js) + Kasse (checkout.js) + Anfrage (anfrage.js) */
 (function(){
   var add=function(src){var s=document.createElement('script');s.src=src;s.async=false;document.head.appendChild(s)};
-  add('/consent-base.js?v=3');
-  add('/tracking.js?v=1');
+  add('/consent-base.js?v=4');
+  add('/tracking.js?v=2');
   if(!/^\/(agb|impressum|datenschutz|einloesen)/.test(location.pathname)){add('/checkout.js?v=8');add('/anfrage.js?v=8')}
   /* Footer der statischen Seiten: Links umbrechen statt zerreißen, AGB-Link ergänzen */
   var st=document.createElement('style');st.textContent='footer .links{flex-wrap:wrap!important;row-gap:10px}footer .links a{white-space:nowrap}html,body,button,a,input,select,textarea,label,[role=button],[role=dialog]{touch-action:manipulation}';document.head.appendChild(st);
