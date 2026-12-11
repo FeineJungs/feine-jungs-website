@@ -1,6 +1,6 @@
 /* feine jungs – Cookie-Einwilligung, Google Analytics (nur nach Zustimmung), Rechtstexte */
 (function(){
-  var GA_ID='G-PYN5JWD7T4', KEY='fj-consent-v2';
+  var GA_ID='G-PYN5JWD7T4', KEY='fj-consent-v3';
   window.dataLayer=window.dataLayer||[];
   window.gtag=window.gtag||function(){dataLayer.push(arguments);};
   function loadGA(){
@@ -46,10 +46,10 @@
     var st=document.createElement('style'); st.textContent=css; document.head.appendChild(st);
     var d=document.createElement('div'); d.className='fj-cc'; d.id='fjCookie';
     d.setAttribute('role','dialog'); d.setAttribute('aria-live','polite'); d.setAttribute('aria-label','Cookie-Einwilligung');
-    d.innerHTML='<p><b>Kurz gefragt<i>.</i></b>Wir würden gerne anonym messen, wie unsere Seite genutzt wird (Google Analytics). Das ist freiwillig – ohne eure Zustimmung wird nichts geladen und kein Analyse-Cookie gesetzt. Notwendige Speicherungen (z. B. euer Warenkorb) bleiben davon unberührt. Details in der <a href="/datenschutz">Datenschutzerklärung</a>.</p>'
+    d.innerHTML='<p><b>Kurz gefragt<i>.</i></b>Wir würden gerne messen, wie unsere Seite genutzt wird (Google Analytics), und bei einer abgeschickten Anfrage erfassen, ob sie über eine Google-Anzeige kam (Google Ads). Beides ist freiwillig – ohne „Alle akzeptieren“ wird nichts davon geladen. Notwendige Speicherungen (z. B. euer Warenkorb) bleiben unberührt. Details in der <a href="/datenschutz">Datenschutzerklärung</a>.</p>'
       +'<div class="fj-cc-btns"><button type="button" id="fjCcNo">Nur notwendige</button><button type="button" class="pri" id="fjCcYes">Alle akzeptieren</button></div>';
     document.body.appendChild(d);
-    function decide(v){ try{localStorage.setItem(KEY,v);localStorage.setItem(KEY_AT,String(Date.now()));}catch(e){} d.classList.remove('in'); setTimeout(function(){d.classList.remove('show');},400); if(v==='granted'){window['ga-disable-'+GA_ID]=false;loadGA();} else stopGA(); }
+    function decide(v){ try{localStorage.setItem(KEY,v);localStorage.setItem(KEY_AT,String(Date.now()));}catch(e){} d.classList.remove('in'); setTimeout(function(){d.classList.remove('show');},400); if(v==='granted'){window['ga-disable-'+GA_ID]=false;if(window.fjAllowAds)window.fjAllowAds();loadGA();document.dispatchEvent(new Event('fj-consent-granted'));} else {stopGA();if(window.fjStopAds)window.fjStopAds();} }
     d.querySelector('#fjCcYes').addEventListener('click',function(){decide('granted');});
     d.querySelector('#fjCcNo').addEventListener('click',function(){decide('denied');});
     return d;
@@ -76,66 +76,6 @@
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init); else init();
 
 
-  /* Aktions-Pop-up Weihnachtsfeier (-20 % Grundpreis) */
-  (function(){
-    var END=new Date('2026-10-31T23:59:59+01:00'), KEYP='fj-promo-xmas26';
-    if(new Date()>END)return;
-    if(/^\/(weihnachtsfeier|gluehwein|datenschutz|impressum)/.test(location.pathname))return;
-    try{ if(sessionStorage.getItem(KEYP))return; }catch(e){}
-    var css='.fj-pr-bg{position:fixed;inset:0;z-index:1300;overflow:hidden;background:rgba(20,28,20,.62);display:flex;align-items:center;justify-content:center;padding:16px;opacity:0;transition:opacity .35s}'
-      +'.fj-pr-bg.in{opacity:1}'
-      +'.fj-pr{position:relative;z-index:1;width:100%;max-width:440px;background:#606b55;color:#fff;border-top:3px solid #f45d00;padding:34px 28px 26px;font-family:"DM Sans",Arial,sans-serif;box-shadow:0 24px 60px rgba(0,0,0,.4);opacity:0}'
-      +'.fj-pr-bg.in .fj-pr{animation:fjPrPop .9s .15s cubic-bezier(.23,1,.32,1) both}'
-      +'@keyframes fjPrPop{0%{opacity:0;transform:translateY(40px) scale(.92)}60%{opacity:1;transform:translateY(-6px) scale(1.01)}100%{opacity:1;transform:none}}'
-      +'@keyframes fjPrFall{0%{transform:translateY(-20px) translateX(0);opacity:0}10%{opacity:.9}100%{transform:translateY(105vh) translateX(24px);opacity:.2}}'
-      +'@keyframes fjPrPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}'
-      +'.fj-pr-flake{position:absolute;top:0;border-radius:50%;background:#fff;pointer-events:none;animation-name:fjPrFall;animation-timing-function:linear;animation-iteration-count:infinite}'
-      +'.fj-pr .pct span{display:inline-block;transform-origin:left center;animation:fjPrPulse 2.4s 1.4s ease-in-out infinite}'
-      +'@media (prefers-reduced-motion:reduce){.fj-pr-flake{display:none}.fj-pr-bg.in .fj-pr,.fj-pr .pct span{animation:none}}'
-      +'.fj-pr small{display:block;font:600 10px "IBM Plex Mono",monospace;letter-spacing:.16em;text-transform:uppercase;color:#e0e8dc}'
-      +'.fj-pr h2{font-family:"Instrument Sans",Arial,sans-serif;font-weight:500;font-size:38px;line-height:1.02;letter-spacing:-.03em;margin:14px 0 0;color:#fff}'
-      +'.fj-pr h2 i{font-style:normal;color:#f45d00;margin-left:.07em}'
-      +'.fj-pr .pct{font-family:"Instrument Sans",Arial,sans-serif;font-weight:500;font-size:56px;line-height:1;letter-spacing:-.05em;color:#f45d00;margin:18px 0 4px}'
-      +'.fj-pr p{margin:8px 0 0;font-size:15px;line-height:1.6;color:#f4f6f2}'
-      +'.fj-pr a.go{display:flex;align-items:center;justify-content:space-between;min-height:54px;margin-top:22px;padding:0 20px;background:#fff;color:#32483a;text-decoration:none;font:600 11px "IBM Plex Mono",monospace;letter-spacing:.08em;text-transform:uppercase}'
-      +'.fj-pr a.go:hover{background:#f45d00;color:#fff}'
-      +'.fj-pr button.later{display:block;margin:14px auto 0;background:none;border:0;color:#e0e8dc;font:500 12px "DM Sans",Arial,sans-serif;text-decoration:underline;cursor:pointer}'
-      +'.fj-pr button.x{position:absolute;top:10px;right:10px;width:40px;height:40px;border:0;background:none;color:#fff;font-size:26px;line-height:1;cursor:pointer}'
-      +'.fj-pr a.alt{display:block;margin-top:12px;color:#fff;font-size:13px;text-decoration:underline;text-underline-offset:3px}.fj-pr a.alt:hover{color:#f45d00}'
-      +'.fj-pr .fine{font-size:11px;color:#e0e8dc;margin-top:14px}';
-    function open(){
-      try{ sessionStorage.setItem(KEYP,'1'); }catch(e){}
-      var st=document.createElement('style'); st.textContent=css; document.head.appendChild(st);
-      var bg=document.createElement('div'); bg.className='fj-pr-bg';
-      bg.innerHTML='<div class="fj-pr" role="dialog" aria-modal="true" aria-labelledby="fjPrT">'
-        +'<button type="button" class="x" aria-label="Schließen">×</button>'
-        +'<small>Nur bis 31. Oktober</small>'
-        +'<h2 id="fjPrT">Weihnachtsfeier?<br>Machen wir<i>.</i></h2>'
-        +'<div class="pct"><span>−20 %</span></div>'
-        +'<p>auf den Grundpreis für eure Weihnachtsfeier. Bar-Ape und Glühwein – wir kommen zu euch.</p>'
-        +'<a class="go" href="/weihnachtsfeier#anfrage">Jetzt Termin sichern <span>↗</span></a>'
-        +'<a class="alt" href="/gluehwein">Lieber kurz &amp; kompakt? Glühwein After Work: 1–3 Std. ab 290 € →</a>'
-        +'<p class="fine">Gilt für Weihnachtsfeier-Anfragen bis 31.10.2026. Rabatt auf den Grundpreis, nicht auf die Getränkepauschale.</p>'
-        +'<button type="button" class="later">Später</button></div>';
-      for(var i=0;i<28;i++){ var f=document.createElement('i'); f.className='fj-pr-flake'; var sz=3+(i*7)%6; f.style.cssText='left:'+((i*37)%100)+'%;width:'+sz+'px;height:'+sz+'px;animation-duration:'+(6+(i*13)%7)+'s;animation-delay:'+(-((i*17)%11))+'s'; bg.insertBefore(f,bg.firstChild); }
-      document.body.appendChild(bg);
-      requestAnimationFrame(function(){requestAnimationFrame(function(){bg.classList.add('in');});});
-      function close(){ bg.classList.remove('in'); setTimeout(function(){bg.remove();},350); document.removeEventListener('keydown',esc); }
-      function esc(e){ if(e.key==='Escape')close(); }
-      document.addEventListener('keydown',esc);
-      bg.addEventListener('click',function(e){ if(e.target===bg)close(); });
-      bg.querySelector('.x').addEventListener('click',close);
-      bg.querySelector('.later').addEventListener('click',close);
-    }
-    /* erst nach Intro und Cookie-Entscheidung */
-    var waited=0;
-    (function wait(){
-      var intro=document.body&&document.body.classList.contains('fj-intro-on')||document.getElementById('pre');
-      var cc=document.querySelector('.fj-cc.show');
-      if(!document.body||intro||cc){ waited+=400; if(waited<120000)setTimeout(wait,400); return; }
-      setTimeout(open,1500);
-    })();
-  })();
   /* Headline-Punkte: gleicher Abstand ueberall, Orange nur beim Schlusspunkt von H1/H2 */
   (function(){
     var st=document.createElement('style');

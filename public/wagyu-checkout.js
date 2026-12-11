@@ -306,9 +306,6 @@
     var q = new URLSearchParams(location.search), nr = q.get('bestellung');
     if (!nr || q.has('ref')) return;                                  // alte Links: bisheriges Popup
     try { history.replaceState(null, '', location.pathname + location.hash); } catch (e) { /* egal */ }
-    try { sessionStorage.setItem('fj-promo-xmas26', '1'); } catch (e) { /* Promo-Popup unterdrücken wie bisher */ }
-    var kp = function () { Array.prototype.forEach.call(document.querySelectorAll('.fj-pr-bg'), function (x) { x.remove(); }); };
-    kp(); var kpi = setInterval(kp, 500); setTimeout(function () { clearInterval(kpi); }, 15000);
     var rec = load();
     if (!rec || (rec.order_number && rec.order_number !== nr)) { viewNeutralThanks(); return; }
     viewWait(nr, 'Wir prüfen gerade eure Zahlung …');

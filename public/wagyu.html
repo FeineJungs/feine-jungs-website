@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1" />
-<meta name="description" content="Fünf Wagyu-Gänge aus 100 % Fullblood Wagyu, fünf prickelnde Begleiter. Fleischsommelier Luz meets feine jungs im InfoTurm Stuttgart – Do 17.12. mit Champagner (ausverkauft), Fr 18.12. mit Champagner & Schaumwein (350 €). Plätze direkt online buchen." />
+<meta name="description" content="Wagyu Tasting „Wagyu × Champagne“ der FEINE JUNGS GmbH: fünf Wagyu-Gänge aus 100 % Fullblood Wagyu, fünf prickelnde Begleiter im InfoTurm Stuttgart. Öffentlich oder als exklusives Firmenevent. Do 17.12. mit Champagner (ausverkauft), Fr 18.12. mit Champagner und Schaumwein (350 €)." />
 <meta name="theme-color" content="#341031" />
 <title>wagyu × champagne – 17. & 18.12.2026 im InfoTurm Stuttgart | feine jungs</title>
 <link rel="canonical" href="https://feinejungs.de/wagyu" />
@@ -11,13 +11,66 @@
 <meta property="og:site_name" content="feine jungs" />
 <meta property="og:locale" content="de_DE" />
 <meta property="og:url" content="https://feinejungs.de/wagyu" />
-<meta property="og:title" content="wagyu × champagne – 17. & 18. Dezember 2026, InfoTurm Stuttgart" />
-<meta property="og:description" content="Fünf Wagyu-Gänge, fünf prickelnde Begleiter. Plätze ab 350 € pro Person – direkt online buchen." />
+<meta property="og:title" content="wagyu × champagne – Wagyu Tasting, 17. & 18. Dezember 2026, InfoTurm Stuttgart" />
+<meta property="og:description" content="Wagyu Tasting der FEINE JUNGS GmbH. Fünf Wagyu-Gänge, fünf prickelnde Begleiter. Öffentlich oder als exklusives Firmenevent." />
 <meta property="og:image" content="https://feinejungs.de/media/og-wagyu.jpg" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta property="og:image:alt" content="wagyu × champagne" />
-<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:card" content="summary_large_image" /><script type="application/ld+json" id="fj-wagyu-jsonld">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Event",
+      "name": "Wagyu × Champagne – Wagyu Tasting",
+      "description": "Exklusive Event-Reihe der FEINE JUNGS GmbH: Wagyu Tasting, öffentlich im InfoTurm Stuttgart oder als exklusives Firmenevent buchbar.",
+      "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+      "eventStatus": "https://schema.org/EventScheduled",
+      "startDate": "2026-12-18",
+      "endDate": "2026-12-18",
+      "url": "https://feinejungs.de/wagyu",
+      "image": "https://feinejungs.de/media/og-wagyu.jpg",
+      "location": {
+        "@type": "Place",
+        "name": "InfoTurm Stuttgart",
+        "address": {"@type": "PostalAddress", "addressLocality": "Stuttgart", "addressCountry": "DE"}
+      },
+      "organizer": {"@id": "https://feinejungs.de/#organization"},
+      "offers": {
+        "@type": "Offer",
+        "price": "350",
+        "priceCurrency": "EUR",
+        "url": "https://feinejungs.de/wagyu",
+        "availability": "https://schema.org/InStock"
+      }
+    },
+    {
+      "@type": "Service",
+      "name": "Wagyu × Champagne als exklusives Firmenevent",
+      "serviceType": "Wagyu Tasting",
+      "url": "https://feinejungs.de/wagyu",
+      "description": "Wagyu Tasting der Reihe Wagyu × Champagne, öffentlich oder als exklusives Firmenevent buchbar.",
+      "provider": {
+        "@type": ["LocalBusiness", "EventPlanner"],
+        "@id": "https://feinejungs.de/#organization",
+        "name": "FEINE JUNGS GmbH",
+        "url": "https://feinejungs.de/",
+        "telephone": "+49 177 7753688",
+        "email": "hello@feinejungs.de",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "Weil der Städter Straße 12",
+          "postalCode": "71272",
+          "addressLocality": "Renningen",
+          "addressCountry": "DE"
+        }
+      },
+      "areaServed": ["Renningen", "Stuttgart", "Böblingen", "Sindelfingen", "Leonberg", "Ludwigsburg", "Region Stuttgart"]
+    }
+  ]
+}
+</script>
 <link href="/fonts/fonts.css" rel="stylesheet" />
 <style>
 /* Weißer Vorhang, bis die Seite fertig aufgebaut ist (kein Logo-Intro mehr: die Marke wird auf der Startseite gewählt) */
@@ -104,10 +157,10 @@ body,.fj-page{color:var(--ink);background:#fff}
 <link rel="stylesheet" href="/wagyu/wagyu-event.css?v=wx-11" />
 <link rel="preload" as="font" type="font/ttf" href="/wagyu/fonts/Wagyu-Fuenf-Klar-Medium.ttf" crossorigin />
 <script src="/wagyu/wagyu-theme.js?v=wx-10" defer></script>
-<script src="/consent.js?v=2" defer></script><script src="/wagyu-checkout.js?v=wagyu-v3-6" defer></script>
+<script src="/consent.js?v=4" defer></script><script src="/wagyu-checkout.js?v=wagyu-v3-6" defer></script>
 <script>
 (async()=>{
-const get=(p,n)=>Promise.all(Array.from({length:n},(_,i)=>fetch(`/${p}/${String(i).padStart(2,'0')}.txt${p==='j'?'?v=local-34':''}`).then(r=>{if(!r.ok)throw new Error(p+i);return r.arrayBuffer()})));
+const get=(p,n)=>Promise.all(Array.from({length:n},(_,i)=>fetch(`/${p}/${String(i).padStart(2,'0')}.txt${p==='j'?'?v=local-35':''}`).then(r=>{if(!r.ok)throw new Error(p+i);return r.arrayBuffer()})));
 const [cssBufs,jsBufs]=await Promise.all([get('c',5),get('j',4)]);
 const st=document.createElement('style');st.textContent=new TextDecoder().decode(await new Blob(cssBufs).arrayBuffer());
 const light=document.getElementById('fj-light-theme');
@@ -135,7 +188,7 @@ window.__fjReady=end;setTimeout(end,4000);
 </script>
 <div id="root"><div style="max-width:860px;margin:0 auto;padding:40px 20px;font-family:Arial,sans-serif;color:#fef5e3;background:#341031;line-height:1.6">
 <h1>wagyu × champagne – Wagyu trifft Perlage.</h1>
-<p>Fünf Wagyu-Gänge aus 100 % Fullblood Wagyu, fünf prickelnde Begleiter. Fleischsommelier Luz meets feine jungs im InfoTurm Stuttgart.</p>
+<p>Wagyu Tasting: fünf Wagyu-Gänge aus 100 % Fullblood Wagyu, fünf prickelnde Begleiter. Öffentlich im InfoTurm Stuttgart oder als exklusives Firmenevent. Fleischsommelier Luz meets feine jungs.</p>
 <ul data-wx-on>
 <li><strong>Donnerstag, 17.12.2026</strong> – mit Champagner: ausverkauft</li>
 <li><strong>Freitag, 18.12.2026</strong> – mit einer Kuration aus Champagner und Schaumweinen: 350 € pro Person</li>

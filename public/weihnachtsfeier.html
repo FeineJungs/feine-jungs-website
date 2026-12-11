@@ -4,9 +4,29 @@
 <meta charset="UTF-8" />
 <script>/* Saisonseite: außerhalb 1.11.–23.12. leitet sie automatisch auf /bar um */if((function(){var d;try{d=new Intl.DateTimeFormat("sv-SE",{timeZone:"Europe/Berlin"}).format(new Date()).slice(5)}catch(e){var n=new Date();d=("0"+(n.getMonth()+1)).slice(-2)+"-"+("0"+n.getDate()).slice(-2)}return d<"11-01"||d>"12-23"})())location.replace("/bar")</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<meta name="description" content="Weihnachtsfeier mit feine jungs: Euer mobiler Eventservice für die Weihnachtsfeier: Bar-Module, Getränke, Personal und Service aus einer Hand – auf Wunsch mit unseren Apes." />
+<meta name="description" content="Weihnachtsfeier mit feine jungs in der Region Stuttgart: mobile Bar, auf Wunsch mit Piaggio-Ape, Getränke, Personal und Service. Für Firmen und private Feiern aus Renningen, Böblingen, Sindelfingen, Leonberg und Ludwigsburg." />
 <meta name="theme-color" content="#606b55" />
-<title>Weihnachtsfeier mit feine jungs — Euer mobiler Eventservice</title>
+<title>Weihnachtsfeier mit feine jungs — mobile Bar &amp; Piaggio-Ape | Region Stuttgart</title>
+<link rel="canonical" href="https://feinejungs.de/weihnachtsfeier" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="feine jungs" />
+<meta property="og:locale" content="de_DE" />
+<meta property="og:url" content="https://feinejungs.de/weihnachtsfeier" />
+<meta property="og:title" content="Weihnachtsfeier mit feine jungs" />
+<meta property="og:description" content="Mobile Bar und Piaggio-Ape für eure Weihnachtsfeier. FEINE JUNGS GmbH, Region Stuttgart." />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "name": "Weihnachtsfeier mit mobiler Bar",
+  "serviceType": "Catering und mobile Bar",
+  "url": "https://feinejungs.de/weihnachtsfeier",
+  "description": "Mobile Bar, Getränke, Personal und Service für Weihnachtsfeiern, auf Wunsch mit Piaggio-Ape. Drinks, Schaumweine und Bier. FEINE JUNGS GmbH, Renningen.",
+  "provider": {"@id": "https://feinejungs.de/#organization"},
+  "areaServed": ["Renningen", "Stuttgart", "Böblingen", "Sindelfingen", "Leonberg", "Ludwigsburg", "Region Stuttgart", "Baden-Württemberg"],
+  "brand": "feine jungs"
+}
+</script>
 <link href="/fonts/fonts.css" rel="stylesheet" />
 <style>
 :root{--green:#606b55;--forest:#32483a;--dark:#4a5344;--orange:#f45d00;--leaf:#becbb8;--muted:#e0e8dc;--rule:#ffffff47;--ease:cubic-bezier(.23,1,.32,1)}
@@ -131,32 +151,18 @@ footer .links{display:flex;gap:22px;font-family:"IBM Plex Mono",monospace;font-s
 @media (min-width:761px){.fj-dd-panel .cal-grid{grid-template-columns:repeat(6,minmax(0,1fr))}}
 .fj-dd-panel .cal-grid button{min-height:38px;letter-spacing:.02em;font-family:"DM Sans",Arial,sans-serif;font-size:13px}
 .cal-hint{margin-top:9px}
-.promo{max-width:640px;margin:18px 0 0;padding:14px 16px;border-left:3px solid var(--orange);background:#ffffff14;font-size:15px;color:#fff}
-.promo strong{color:var(--orange)}
-.promo-val{color:var(--orange)}
-.deal{display:flex;align-items:center;gap:24px;margin-top:32px;padding:22px 26px;border:2px solid var(--orange);background:#ffffff10;max-width:640px}
-.deal[hidden],.card-deal[hidden]{display:none}
-.deal-pct{font-family:"Instrument Sans",Arial,sans-serif;font-weight:500;font-size:clamp(68px,12vw,108px);line-height:.88;letter-spacing:-.05em;color:var(--orange);white-space:nowrap}
-.deal-txt span{display:block;font-family:"IBM Plex Mono",monospace;font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
-.deal-txt strong{display:block;font-family:"Instrument Sans",Arial,sans-serif;font-weight:500;font-size:clamp(30px,5vw,42px);line-height:1.1;letter-spacing:-.03em;margin-top:8px}
-.deal-txt strong s{opacity:.55;font-weight:400;font-size:.62em;margin-right:10px}
-.deal-txt small{display:block;color:var(--muted);font-size:14px;margin-top:6px}
-.card-deal{display:inline-block;margin-top:14px;padding:8px 12px;background:var(--orange);color:#fff;font-family:"IBM Plex Mono",monospace;font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase}
-.card #sBase .promo-val{font-family:"Instrument Sans",Arial,sans-serif;font-size:26px;font-weight:500;letter-spacing:-.02em}
-.promo{font-size:17px}.promo strong{font-size:19px}
 .quota{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-top:14px;max-width:640px;font-family:"IBM Plex Mono",monospace;font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#fff}
 .quota[hidden]{display:none}
 .quota b{color:var(--orange);font-size:16px}
 .quota-bar{flex:1;min-width:120px;max-width:200px;height:6px;background:#ffffff26}.quota-bar i{display:block;height:100%;background:var(--orange)}
 .cal-grid button.hot{position:relative}.cal-grid button.hot::after{content:"";position:absolute;top:5px;right:5px;width:5px;height:5px;border-radius:50%;background:var(--orange)}
 .lg-hot{width:6px;height:6px;border-radius:50%;background:var(--orange);display:inline-block;margin-left:9px}
-@media (max-width:560px){.deal{flex-direction:column;align-items:flex-start;gap:10px;padding:20px}}
 @media (max-width:760px){.cal-pair{grid-template-columns:1fr}.cal-pair .cal-month:nth-child(2){display:none}.cal-month{padding:10px}}
 @media (max-width:900px){.cfg{grid-template-columns:1fr}.card{position:static}}
 @media (max-width:560px){.fields{grid-template-columns:1fr}}
 @media (max-width:760px){.nav a:not(.cta){display:none}.two{grid-template-columns:1fr;gap:26px}section{padding:52px 0}.intro{padding:56px 0 52px}.price div{flex-direction:column;gap:4px}}
 </style>
-<script src="/consent.js" defer></script>
+<script src="/consent.js?v=4" defer></script>
 </head>
 <body>
 <header>
@@ -176,8 +182,7 @@ footer .links{display:flex;gap:22px;font-family:"IBM Plex Mono",monospace;font-s
     <div class="wrap">
       <span class="label">Weihnachtsfeier · Dezember <span id="fjJahr">2026</span></span>
       <h1>Weihnachtsfeier?<br />Machen wir<span>.</span></h1>
-      <p class="lead">Wir kommen zu euch – ins Büro, in die Halle oder auf den Hof. Mobile Bar-Module, Getränke, Personal und Service aus einer Hand – auf Wunsch mit unseren Apes als Hingucker. Ihr feiert.</p>
-      <div class="deal" id="deal" hidden><div class="deal-pct">−20 %</div><div class="deal-txt"><span id="dealDays">Frühbucher · nur bis 31.10.</span><strong><s>490 €</s>ab 392 €</strong><small>auf den Grundpreis eurer Weihnachtsfeier</small></div></div>
+      <p class="lead">Wir kommen zu euch – ins Büro, in die Halle oder auf den Hof. Mobile Bar, Getränke, Personal und Service aus einer Hand – auf Wunsch mit unseren Piaggio-Apes. Für Weihnachtsfeiern in Renningen, Stuttgart, Böblingen, Sindelfingen, Leonberg und Ludwigsburg. Ihr feiert.</p>
       <div class="quota" id="quota" hidden><span id="quotaTxt">Max. 12 Weihnachtsfeiern im Dezember</span><span class="quota-bar" id="quotaBarWrap"><i id="quotaBar" style="width:0"></i></span></div>
       <div class="facts">
         <span id="factBase"><strong>Ab 490 €</strong> plus Getränke p. P.</span>
@@ -214,8 +219,8 @@ footer .links{display:flex;gap:22px;font-family:"IBM Plex Mono",monospace;font-s
         </div>
         <div class="tile">
           <span>Das Add-on</span>
-          <h3>Unsere Apes.</h3>
-          <p>Die Bar-Ape als Hingucker auf drei Rädern – auf Wunsch dazu buchbar.</p>
+          <h3>Unsere Piaggio-Apes.</h3>
+          <p>Die Piaggio-Ape-Bar als Hingucker auf drei Rädern – auf Wunsch dazu buchbar, auch mit Bar-Anhänger.</p>
         </div>
       </div>
     </div>
@@ -226,7 +231,6 @@ footer .links{display:flex;gap:22px;font-family:"IBM Plex Mono",monospace;font-s
       <span class="label">Konfigurieren &amp; anfragen</span>
       <h2>Eure Weihnachtsfeier. Unser Job<span>.</span></h2>
       <p class="lead">Gästezahl und Dauer – der Preis erscheint sofort. Die Anfrage geht direkt an feine jungs, das Angebot kommt innerhalb von 24 Stunden.</p>
-      <p class="promo" id="promoNote"><strong>Aktion: −20 % auf den Grundpreis</strong> für alle Weihnachtsfeier-Anfragen bis 31.10.2026. Ist im Richtpreis schon eingerechnet.</p>
       <form class="cfg" id="wf" novalidate>
         <div>
           <fieldset>
@@ -288,12 +292,10 @@ footer .links{display:flex;gap:22px;font-family:"IBM Plex Mono",monospace;font-s
         <aside class="card" aria-live="polite">
           <span>Euer Plan</span>
           <h3>Weihnachtsfeier</h3>
-          <div class="card-deal" id="cardDeal" hidden>−20 % Frühbucher bis 31.10.</div>
           <div class="price">
             <div><span>Gäste</span><strong id="sPeople">35</strong></div>
             <div><span>Dauer</span><strong id="sDuration">4–5 Stunden</strong></div>
             <div><span id="sBaseLabel">Grundpreis</span><strong id="sBase">690 €</strong></div>
-            <div id="sPromoRow"><span>Frühbucher −20 % bis 31.10.</span><strong id="sPromo" class="promo-val"></strong></div>
             <div><span id="sDrinksLabel">Getränke · 35 × 40 €</span><strong id="sDrinks">1.400 €</strong></div>
             <div id="sDateRow" style="display:none"><span>Wunschtermin</span><strong id="sDate"></strong></div>
           </div>
@@ -367,12 +369,10 @@ $("calPrev").addEventListener("click",()=>{monthOff=Math.max(0,monthOff-1);rende
 renderCal();
 (()=>{const from=new Date(),to=new Date();to.setDate(to.getDate()+365);fetch(API+"/public-availability?company_id="+COMPANY+"&from="+iso(from)+"&to="+iso(to)).then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{if(!Array.isArray(j.blocked))throw 0;j.blocked.forEach(x=>blocked.add(x.date));availStatus="ready";renderCal()}).catch(()=>{availStatus="error";renderCal()})})();
 function people(){return Math.min(500,Math.max(8,Number($("people").value)||8))}
-const PROMO=new Date()<=new Date("2026-10-31T23:59:59+01:00");
-function total(){const extra=st.duration==="8+"?Math.max(1,Number($("extra").value)||1):0;const base=BASE[st.type][st.duration]+extra*120;const rabatt=PROMO?Math.round(BASE[st.type][st.duration]*0.2):0;return {base,extra,rabatt,total:base-rabatt+($("drinks").checked?people()*DRINKS[st.duration]:0)}}
+function total(){const extra=st.duration==="8+"?Math.max(1,Number($("extra").value)||1):0;const base=BASE[st.type][st.duration]+extra*120;return {base,extra,total:base+($("drinks").checked?people()*DRINKS[st.duration]:0)}}
 function update(){const t=total();$("extraWrap").style.display=st.duration==="8+"?"":"none";$("companyWrap").style.display=st.type==="firma"?"":"none";$("company").required=st.type==="firma";
-$("sPeople").textContent=people();$("sDuration").textContent=LABEL[st.duration]+(t.extra?" + "+t.extra+" h":"");$("sBase").innerHTML=t.rabatt?'<s style="opacity:.6;font-weight:400;margin-right:8px">'+eur(t.base)+'</s><span class="promo-val">'+eur(t.base-t.rabatt)+'</span>':eur(t.base);$("sPromoRow").style.display="none";$("sBaseLabel").textContent=t.rabatt?"Grundpreis · Frühbucher −20 %":"Grundpreis";$("sPromo").textContent="−"+eur(t.rabatt);$("promoNote").style.display=PROMO?"":"none";$("sDrinksLabel").textContent="Getränke · "+people()+" × "+DRINKS[st.duration]+" €";$("sDrinks").textContent=eur(people()*DRINKS[st.duration]);
+$("sPeople").textContent=people();$("sDuration").textContent=LABEL[st.duration]+(t.extra?" + "+t.extra+" h":"");$("sBase").textContent=eur(t.base);$("sBaseLabel").textContent="Grundpreis";$("sDrinksLabel").textContent="Getränke · "+people()+" × "+DRINKS[st.duration]+" €";$("sDrinks").textContent=eur(people()*DRINKS[st.duration]);
 const d=$("date").value;$("sDateRow").style.display=d?"":"none";if(d)$("sDate").textContent=new Intl.DateTimeFormat("de-DE").format(new Date(d+"T12:00:00"));$("sTotal").textContent=eur(t.total)}
-if(PROMO){const dl=Math.ceil((new Date("2026-10-31T23:59:59+01:00")-new Date())/864e5);$("dealDays").textContent="Frühbucher · nur noch "+dl+(dl===1?" Tag":" Tage")+" (bis 31.10.)";$("deal").hidden=false;$("cardDeal").hidden=false;$("factBase").style.display="none"}
 update();
 document.querySelectorAll('main h1,main h2,main h3').forEach(h=>{if(h.closest('.card'))return;const w=document.createTreeWalker(h,NodeFilter.SHOW_TEXT),nodes=[];let n;while(n=w.nextNode()){if(n.nodeValue.includes('.')&&!n.parentElement.classList.contains('op'))nodes.push(n)}nodes.forEach(t=>{const parts=t.nodeValue.split('.'),f=document.createDocumentFragment();parts.forEach((x,i)=>{f.appendChild(document.createTextNode(x));if(i<parts.length-1){const sp=document.createElement('span');sp.className='op';sp.textContent='.';f.appendChild(sp)}});t.parentNode.replaceChild(f,t)})});
 $("wf").addEventListener("submit",async e=>{e.preventDefault();const f=$("wf"),msg=$("msg");msg.className="msg";if($("hp").value)return;
@@ -382,10 +382,10 @@ if(!$("time").value){msg.className="msg err";msg.textContent="Bitte wählt eine 
 if(availStatus==="ready"&&(blocked.has($("date").value)||($("date").value.startsWith(DEC)&&decCount()>=QUOTA))){msg.className="msg err";msg.textContent="Dieser Tag ist leider schon ausgebucht – bitte einen anderen Termin wählen.";return}
 const btn=$("send");btn.disabled=true;btn.firstChild.textContent="Wird gesendet … ";
 const t=total();const v=id=>$(id).value.trim();
-const message=[v("message"),"Anlass: Weihnachtsfeier (Anfrage über feinejungs.de/weihnachtsfeier)","Wunsch-Uhrzeit: "+v("time")+" Uhr","Getränkepauschale: "+($("drinks").checked?"ja":"nein"),t.rabatt?"Aktion Weihnachtsfeier: −20 % auf den Grundpreis (−"+t.rabatt+" €), Anfrage bis 31.10.2026":""].filter(Boolean).join("\n");
+const message=[v("message"),"Anlass: Weihnachtsfeier (Anfrage über feinejungs.de/weihnachtsfeier)","Wunsch-Uhrzeit: "+v("time")+" Uhr","Getränkepauschale: "+($("drinks").checked?"ja":"nein")].filter(Boolean).join("\n");
 const body={company_id:COMPANY,contact:{name:v("firstName")+" "+v("lastName"),first_name:v("firstName"),last_name:v("lastName"),salutation:null,email:v("email"),phone:v("phone")||null,message},config:{package:"corporate",duration:st.duration,people:people(),extra_hours:t.extra,preferred_date:v("date"),estimated_price:t.total,customer_type:st.type,company_name:st.type==="firma"?v("company")||null:null,ust_id:null,event_location:v("location")||null,occasion:"Weihnachtsfeier"},honeypot:""};
 try{const r=await fetch(API+"/public-inquiry",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});const j=await r.json().catch(()=>({}));if(!r.ok||!(j.ok||j.event_number))throw new Error(j.error||"fail");
-msg.className="msg ok";msg.innerHTML="<strong>Anfrage ist angekommen.</strong> Wir melden uns innerhalb von 24 Stunden."+(j.event_number?" Eure Nummer: "+j.event_number+".":"");f.querySelectorAll("input,select,textarea,button").forEach(x=>x.disabled=true)}
+msg.className="msg ok";msg.innerHTML="<strong>Anfrage ist angekommen.</strong> Wir melden uns innerhalb von 24 Stunden."+(j.event_number?" Eure Nummer: "+j.event_number+".":"");if(window.fjTrackInquiry)window.fjTrackInquiry({source:"weihnachtsfeier"});f.querySelectorAll("input,select,textarea,button").forEach(x=>x.disabled=true)}
 catch(err){msg.className="msg err";msg.innerHTML="Das hat noch nicht geklappt. Bitte prüft die Felder oder schreibt direkt an <a href=\"mailto:hello@feinejungs.de\">hello@feinejungs.de</a>.";btn.disabled=false;btn.firstChild.textContent="Unverbindlich anfragen "}});
 })();
 </script>
