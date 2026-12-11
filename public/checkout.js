@@ -153,17 +153,17 @@ function hookStatic(){
  var card=f.querySelector('.card');if(card&&!card.querySelector('.fj-sk')){var p=document.createElement('p');p.className='fj-sk';p.style.cssText='margin:12px 0 0;padding:10px 12px;background:rgba(244,93,0,.12);color:inherit;font-size:13px;line-height:1.5';p.innerHTML='<strong style="color:#f45d00">−10 % bei Sofortbuchung.</strong> In der Kasse gebt ihr Anschrift und Veranstaltungsort an und bezahlt direkt online.';card.appendChild(p)}
  // Button orange unter den Preis in der Karte, Rabatt in der Karte anzeigen
  if(card&&send){var tot=card.querySelector('.total');send.style.cssText='width:100%;margin-top:18px;background:#f45d00;color:#fff;border:0;cursor:pointer';(tot||card).insertAdjacentElement('afterend',send);var mg=g('msg');if(mg)send.insertAdjacentElement('afterend',mg);if(note){note.style.cssText='color:#e0e8dc;font-size:13px;margin:12px 0 0';(mg||send).insertAdjacentElement('afterend',note)}var sk=card.querySelector('.fj-sk');if(sk)sk.remove()}
- var DUR={'1-3':27,'4-5':40,'6-8':60,'8+':60},BF={'1-3':490,'4-5':690,'6-8':890,'8+':890},BP={'1-3':390,'4-5':490,'6-8':590,'8+':590},PROMO=new Date()<=new Date('2026-10-31T23:59:59+01:00');
+ var DUR={'1-3':27,'4-5':40,'6-8':60,'8+':60},BF={'1-3':490,'4-5':690,'6-8':890,'8+':890},BP={'1-3':390,'4-5':490,'6-8':590,'8+':590};
  var fmt0=function(n){return new Intl.NumberFormat('de-DE',{style:'currency',currency:'EUR',maximumFractionDigits:0}).format(n)};
- function recalc(){var pe=Number((g('people')||{}).value)||0,sub,promo=0,base=0;
+ function recalc(){var pe=Number((g('people')||{}).value)||0,sub;
   if(gw){pe=Math.min(500,Math.max(20,pe||20));sub=290+12*pe}
-  else{var ty=sel('type')||'firma',du=sel('duration')||'1-3',ex=du==='8+'?Math.max(1,Number((g('extra')||{}).value)||1):0;pe=Math.min(500,Math.max(8,pe||8));base=(ty==='firma'?BF:BP)[du];sub=base+ex*120+((g('drinks')||{}).checked?pe*DUR[du]:0);promo=PROMO?Math.round(base*.2):0;
-   if(Math.round(sub*.1)>=promo&&g('sBase')){g('sBase').textContent=fmt0(base+ex*120);if(g('sBaseLabel'))g('sBaseLabel').textContent='Grundpreis'}}
-  var sof=Math.round(sub*.1),usePromo=promo>sof,disc=usePromo?promo:sof;
+  else{var ty=sel('type')||'firma',du=sel('duration')||'1-3',ex=du==='8+'?Math.max(1,Number((g('extra')||{}).value)||1):0;pe=Math.min(500,Math.max(8,pe||8));var base=(ty==='firma'?BF:BP)[du];sub=base+ex*120+((g('drinks')||{}).checked?pe*DUR[du]:0);
+   if(g('sBase')){g('sBase').textContent=fmt0(base+ex*120);if(g('sBaseLabel'))g('sBaseLabel').textContent='Grundpreis'}}
+  var sof=Math.round(sub*.1),disc=sof;
   var pr=card&&card.querySelector('.price'),row=g('fjDiscRow');
   if(pr&&!row){row=document.createElement('div');row.id='fjDiscRow';row.innerHTML='<span></span><strong></strong>';pr.appendChild(row)}
   var lo=!gw&&sub<2000;f.__fjLo=lo;
-  if(row){row.style.display=usePromo||lo?'none':'';row.firstChild.textContent='Sofortkauf-Rabatt −10 %';row.lastChild.textContent='−'+fmt0(sof)}
+  if(row){row.style.display=lo?'none':'';row.firstChild.textContent='Sofortkauf-Rabatt −10 %';row.lastChild.textContent='−'+fmt0(sof)}
   var st=g('sTotal');if(st)st.textContent=fmt0(lo?sub:sub-disc);
   if(!gw){if(tl)tl.textContent=lo?'Richtpreis inkl. MwSt.':'Preis inkl. MwSt.';if(send)send.style.display=lo?'none':'';
    var hn=g('fjLoNote');if(card&&!hn){hn=document.createElement('p');hn.id='fjLoNote';hn.style.cssText='color:#e0e8dc;font-size:13px;line-height:1.5;margin:14px 0 0';hn.textContent='Online buchbar ab 2.000 € Auftragswert. Für kleinere Runden machen wir euch ein individuelles Angebot und melden uns innerhalb von 24 Stunden.';(card.querySelector('.total')||card).insertAdjacentElement('afterend',hn)}
@@ -189,8 +189,6 @@ function hookStatic(){
 function returnPopup(){
  var q=new URLSearchParams(location.search),nr=q.get('buchung'),ref=q.get('ref');if(!nr||!ref)return;
  try{history.replaceState(null,'',location.pathname+location.hash)}catch(e){}
- try{sessionStorage.setItem('fj-promo-xmas26','1')}catch(e){}
- var kp=function(){document.querySelectorAll('.fj-pr-bg').forEach(function(x){x.remove()})};kp();var kpi=setInterval(kp,500);setTimeout(function(){clearInterval(kpi)},15000);
  ensureCss();
  var r=document.createElement('div');r.className='fjk fjk-r';r.setAttribute('role','dialog');r.setAttribute('aria-modal','true');
  r.innerHTML='<div class="fjk-b" style="max-width:500px"><button type="button" class="fjk-x" aria-label="Schließen">×</button><div class="c"></div></div>';

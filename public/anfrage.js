@@ -85,6 +85,7 @@ function send(e){
   config:{package:PKG[k.pkg]||(firma?'corporate':'private'),duration:k.duration||'1-3',people:k.people,extra_hours:k.extra_hours||0,preferred_date:k.date,preferred_time:k.time,estimated_price:quote?quote.subtotal:null,occasion:occ},honeypot:''};
  fetch(API+'/public-inquiry',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}).then(function(r){return r.json().then(function(j){return{ok:r.ok,j:j}})}).then(function(x){
   if(!x.ok||!x.j.ok)throw new Error(x.j.error||'fail');
+  if(window.fjTrackInquiry)window.fjTrackInquiry({source:'anfrage'});
   $('qBody').innerHTML='<p class="sum" style="letter-spacing:.16em;font-size:10px;margin:0 0 10px">ANFRAGE '+esc(x.j.event_number||'')+'</p><h2>Danke für eure Anfrage<i>.</i></h2><p style="font-size:15px;line-height:1.55">Wir haben alles bekommen und melden uns innerhalb von 24 Stunden mit einem Angebot. Eine Bestätigung liegt in eurem Postfach.</p><button type="button" class="go" data-close>SCHLIESSEN</button>';
  }).catch(function(err){go.disabled=false;go.textContent='UNVERBINDLICH ANFRAGEN';var m=String(err&&err.message||'');
   showErr(m==='too_many_requests'?'Zu viele Anfragen – bitte später nochmal oder ruft uns an: '+TEL+'.':m==='invalid_email'?'Bitte die E-Mail-Adresse prüfen.':'Das hat noch nicht geklappt. Bitte nochmal versuchen oder ruft uns an: '+TEL+'.')});

@@ -4,9 +4,29 @@
 <meta charset="UTF-8" />
 <script>/* Saisonseite: außerhalb 1.11.–23.12. leitet sie automatisch auf /bar um */if((function(){var d;try{d=new Intl.DateTimeFormat("sv-SE",{timeZone:"Europe/Berlin"}).format(new Date()).slice(5)}catch(e){var n=new Date();d=("0"+(n.getMonth()+1)).slice(-2)+"-"+("0"+n.getDate()).slice(-2)}return d<"11-01"||d>"12-23"})())location.replace("/bar")</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<meta name="description" content="Glühwein After Work mit feine jungs: Wir kommen mit der Bar-Ape zu euch – Glühwein rot, Glüh-Aperol und auf Anfrage Kinderpunsch. Grundpreis inkl. Anfahrt plus Preis pro Person, Anfrage in zwei Minuten." />
+<meta name="description" content="Glühwein After Work mit feine jungs: Die Piaggio-Ape kommt zu euch in Renningen, Stuttgart, Böblingen, Sindelfingen, Leonberg und Ludwigsburg. Grundpreis inkl. Anfahrt, Anfrage in zwei Minuten." />
 <meta name="theme-color" content="#606b55" />
-<title>Glühwein After Work mit feine jungs</title>
+<title>Glühwein After Work mit der Piaggio-Ape | feine jungs</title>
+<link rel="canonical" href="https://feinejungs.de/gluehwein" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="feine jungs" />
+<meta property="og:locale" content="de_DE" />
+<meta property="og:url" content="https://feinejungs.de/gluehwein" />
+<meta property="og:title" content="Glühwein After Work mit der Piaggio-Ape" />
+<meta property="og:description" content="Mobile Bar von feine jungs für den Feierabend. FEINE JUNGS GmbH, Region Stuttgart." />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "name": "Glühwein After Work",
+  "serviceType": "Mobile Bar",
+  "url": "https://feinejungs.de/gluehwein",
+  "description": "Glühwein After Work mit der Piaggio-Ape von feine jungs. FEINE JUNGS GmbH, Renningen, Region Stuttgart.",
+  "provider": {"@id": "https://feinejungs.de/#organization"},
+  "areaServed": ["Renningen", "Stuttgart", "Böblingen", "Sindelfingen", "Leonberg", "Ludwigsburg", "Region Stuttgart"],
+  "brand": "feine jungs"
+}
+</script>
 <link href="/fonts/fonts.css" rel="stylesheet" />
 <style>
 :root{--green:#606b55;--forest:#32483a;--dark:#4a5344;--orange:#f45d00;--leaf:#becbb8;--muted:#e0e8dc;--rule:#ffffff47;--ease:cubic-bezier(.23,1,.32,1)}
@@ -161,7 +181,7 @@ footer .links{display:flex;gap:22px;font-family:"IBM Plex Mono",monospace;font-s
     <div class="wrap">
       <span class="label">After Work · November &amp; Dezember</span>
       <h1>Feierabend<br />mit Glühwein<span>.</span></h1>
-      <p class="lead">Die Bar-Ape kommt nach Dienstschluss zu euch auf den Hof, vors Büro oder in die Halle. Bis zu drei Stunden heißer Glühwein und Glüh-Aperol – ihr kommt zusammen, wir schenken aus.</p>
+      <p class="lead">Die Piaggio-Ape kommt nach Dienstschluss zu euch auf den Hof, vors Büro oder in die Halle – in Renningen, Stuttgart und der Region. Bis zu drei Stunden heißer Glühwein und Glüh-Aperol – ihr kommt zusammen, wir schenken aus.</p>
       <div class="facts">
         <span><strong>290 €</strong> Grundpreis inkl. Anfahrt</span>
         <span><strong>+ 12 € p. P.</strong> Getränke</span>
@@ -350,7 +370,7 @@ const v=id=>$(id).value.trim();const total=BASE+people()*PP;
 const message=[v("message"),"Anlass: Glühwein After Work (Anfrage über feinejungs.de/gluehwein)","Beginn: "+v("time")+" Uhr (1–3 Std. Ausschank)","Getränke: Glühwein rot, Glüh-Aperol","Kinderpunsch: "+($("punsch").checked?"ja, gewünscht":"nein"),"Preis: Grundpreis "+BASE+" € (Anfahrt + 1–3 Std.) + "+PP+" € p. P. × "+people()+" = "+total+" €"].filter(Boolean).join("\n");
 const body={company_id:COMPANY,contact:{name:v("firstName")+" "+v("lastName"),first_name:v("firstName"),last_name:v("lastName"),salutation:null,email:v("email"),phone:v("phone")||null,message},config:{package:st.type==="firma"?"corporate":"private",duration:"1-3",people:people(),extra_hours:0,preferred_date:v("date"),estimated_price:total,customer_type:st.type,company_name:st.type==="firma"?v("company")||null:null,ust_id:null,event_location:v("location")||null,occasion:"Glühwein After Work"},honeypot:""};
 try{const r=await fetch(API+"/public-inquiry",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});const j=await r.json().catch(()=>({}));if(!r.ok||!(j.ok||j.event_number))throw new Error(j.error||"fail");
-msg.className="msg ok";msg.innerHTML="<strong>Anfrage ist angekommen.</strong> Wir melden uns innerhalb von 24 Stunden."+(j.event_number?" Eure Nummer: "+j.event_number+".":"");f.querySelectorAll("input,select,textarea,button").forEach(x=>x.disabled=true)}
+msg.className="msg ok";msg.innerHTML="<strong>Anfrage ist angekommen.</strong> Wir melden uns innerhalb von 24 Stunden."+(j.event_number?" Eure Nummer: "+j.event_number+".":"");if(window.fjTrackInquiry)window.fjTrackInquiry({source:"gluehwein"});f.querySelectorAll("input,select,textarea,button").forEach(x=>x.disabled=true)}
 catch(err){msg.className="msg err";msg.innerHTML="Das hat noch nicht geklappt. Bitte prüft die Felder oder schreibt direkt an <a href=\"mailto:hello@feinejungs.de\">hello@feinejungs.de</a>.";btn.disabled=false;btn.firstChild.textContent="Unverbindlich anfragen "}});
 })();
 </script>
